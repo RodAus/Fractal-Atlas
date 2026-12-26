@@ -1,33 +1,63 @@
 # Fractal Atlas
 
-**Play a song, fill the screen and watch the picture change with the music.** Sweep your mouse across a spiral to twist it, turn a pastel outline into polished chrome, or let Autopilot choose the next scene while you listen.
+**Put on a song, dive into a spiral and let the colors drift.** Follow a fractal as it unfolds, fly through a crystal or shape the image with your mouse.
 
-[**Download Fractal Atlas**](https://github.com/RodAus/Fractal-Atlas/archive/refs/heads/main.zip)　 ·　 [**Browse all 100 scenes**](#scene-gallery)　 ·　 [**Open the illustrated guide**](MANUAL.md)
+[**Download Fractal Atlas**](https://github.com/RodAus/Fractal-Atlas/archive/refs/heads/main.zip) · [**Illustrated guide**](MANUAL.md) · [**Browse the gallery**](#scene-gallery)
 
-![Ribbon coast in cobalt, Supernova in pastels and Chrysalis in pink and gold](art/cover.jpg)
+![Deep Dive with Power bulb, Liquid metal and Slow palette fade](art/dive.jpg)
 
-Extract the ZIP and open **Fractal.html** in Edge, Chrome or Brave with WebGL 2 enabled. Open **Fractal-Guide.html** beside it for the offline guide. No installation or account needed.
+Extract the ZIP and open **Fractal.html** in Chrome, Edge or Brave with WebGL 2 enabled. Keep the **art** folder next to **Fractal-Guide.html** for the illustrated offline guide. No installation or account needed.
 
-## Turn your screen into a music visualizer
+## Take your first dive
 
-<img src="art/playback.png" alt="Previous, pause, next, speed, Autopilot, timing and Music" width="650">
+Open **Deep Dive**, choose **Seahorse** and press **Start**. Follow boundary keeps the zoom on the intricate edges. Press **Overview** to see how far you have traveled and glide back to the same spot. At extreme depth, the guided view uses repeating patterns to keep going.
 
-**Music** lets you play an audio file, choose a built-in piece or listen to a track playing in another browser tab. For the last option, choose **Share tab audio**, pick the tab playing your music and enable audio sharing. Close the Music panel to watch the scene move.
+Try **Surprise me** for a different destination and palette. Switch on **Slow palette fade** and watch the colors blend. Press **F** for fullscreen and **H** to hide controls. Press **H** or **Esc** to bring them back.
 
-For broad pulses, raise **Bass**. Bring up **Mids** to bend the curves or **Treble** to make fine strands flicker. The speed button slows down the picture while your music plays at its usual pace. Use the arrows to try a different scene without interrupting the track.
+## Fly through a 3D world
 
-<img src="art/toolbar.png" alt="Atlas, My DNA, save PNG, help and full screen" width="475">
+![Five selectable worlds in Atlas](art/worlds.jpg)
 
-Open **Atlas** and search for **Magma drift**. Choose the tile, start a track, then click the four corners or press **F** for full screen. Press **H** to hide the controls. For a hands-free show, open the arrow beside **Autopilot** and choose **Ambient** for long, slow transitions between scenes or **Dynamic** for more frequent changes.
+Choose a thumbnail in **Atlas** or click **3D worlds** in the Lab. Drag to orbit, use the wheel to zoom or select **Flight** to travel inward.
 
-<img src="art/focus.png" alt="Zen and hide controls" width="152">
+| For this look | Try this combination |
+|---|---|
+| Polished copper | Power bulb · Alloy · Liquid metal |
+| Underwater caverns | Box reef · Water reflections · soft fog |
+| Cut glass | Crystal · Crystal glass · a cool palette |
+| Sculpted coral | Coral · Clay · a warm palette |
 
-**Zen** softens the light and slows the motion. The **eye** hides the interface. Press **H** again to bring it back. **Space** pauses the image while the music continues. To disconnect the music, use **Music → Stop audio**.
+The light effects simulate reflection and refraction. Try them in the Lab on a flat scene, too.
+
+[Build a route, share a view or explore Julia in Orbit Lab](MANUAL.md#deep-dive)
+
+## Listen while you explore
+
+<table><tr><td width="40%"><img src="art/sound.jpg" alt="Frequencies with pulse rate, volume and playback controls"></td><td>
+
+**Press M** in Studio or Deep Dive. Choose a slow Delta pulse or a brighter, faster rhythm. Adjust the volume and press Play. Choose Done to keep listening as you explore.
+
+**Play your own music.** Expand *Your own audio & visual response*. Open a song or share a browser tab with audio enabled. Bring up Bass for broad pulses or Treble for fine glints.
+
+**Crystal singing bowls** offers chapter shortcuts from Comfort to Presence. Supply your own copy of the matching recording. The MP3 is not included in the public download.
+
+[Explore pulses and the nine listening chapters](MANUAL.md#music-and-frequencies)
+
+</td></tr></table>
+
+## Inside the Studio
+
+![Fractal Atlas Studio showing the Lab, Deep Dive, Atlas, My DNA, Zen and playback controls](art/studio.jpg)
+
+Press **Space** to pause the picture while the music continues. Choose **Zen** for gentler motion or let **Autopilot** change scenes. The **?** button opens Help.
+
+> Fast motion, flashing images and rapid changes may cause discomfort or nausea. Keep movement gentle and stop if you feel unwell.
+
 
 ## Make a scene your own
 
 <table>
-<tr><td width="39%" valign="top"><img src="art/lab.png" alt="The Lab with Shape, Color, Touch, Life, Fusion, palette swatches and Surprise me"></td>
+<tr><td width="39%" valign="top"><img src="art/lab.jpg" alt="The Lab with Shape, Color, Touch, Life, Fusion, palette swatches and Surprise me"></td>
 <td valign="top">
 
 **Shape** · Click **Explore detail** to jump into an intricate edge. Open **More parameters** and try Symmetry to turn a single curve into a rosette. Use the target on the right to return to the original framing.
@@ -69,7 +99,7 @@ Choose **Silk road → Fusion → Penrose waves**. **Warp** bends the whole patt
 
 ## Keep what you discover
 
-Click the **camera** for a clean PNG. Use the **bookmark** or **S** to save an editable version in **My DNA**. Choose **Export JSON** to take it to another browser or share it with a friend. They can open it with **My DNA → Import JSON**.
+Choose the **camera** to frame a PNG, add a caption or save a high-resolution image. Use the **bookmark** or **S** to save an editable version in **My DNA**. Choose **Export JSON** to take it to another browser or share it with a friend. They can open it with **My DNA → Import JSON**.
 
 ## Scene gallery
 

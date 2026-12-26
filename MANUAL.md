@@ -1,8 +1,77 @@
 # Fractal Atlas · Field guide
 
-**Version 0.3** · [Downloads](README.md) · [Offline guide](Fractal-Guide.html)
+**Version 0.4** · [Downloads](README.md) · [Offline guide](Fractal-Guide.html)
 
-[First light](#first-light) · [Find your way](#find-your-way) · [Shape and the camera](#shape-and-the-camera) · [Color and materials](#color-and-materials) · [Touch and gestures](#touch-and-gestures) · [Life and playback](#life-and-playback) · [Fusion](#fusion) · [Music](#music) · [Save, mutate and share](#save-mutate-and-share) · [Six studio recipes](#six-studio-recipes) · [Shortcuts and fixes](#shortcuts-and-fixes) · [Formula directory](#formula-directory) · [Palette library](#palette-library) · [Atlas index](#atlas-index)
+[First light](#first-light) · [Find your way](#find-your-way) · [Shape and the camera](#shape-and-the-camera) · [Color and materials](#color-and-materials) · [Touch and gestures](#touch-and-gestures) · [Life and playback](#life-and-playback) · [Fusion](#fusion) · [Deep Dive](#deep-dive) · [Music and frequencies](#music-and-frequencies) · [Save, mutate and share](#save-mutate-and-share) · [Six studio recipes](#six-studio-recipes) · [Shortcuts and fixes](#shortcuts-and-fixes) · [Formula directory](#formula-directory) · [Palette library](#palette-library) · [Atlas index](#atlas-index)
+
+## Deep Dive
+
+![Power bulb in Liquid metal with the Deep Dive controls open](art/dive.jpg)
+
+**Try a guided descent.** Open Deep Dive, pick Seahorse and press Start. Keep Follow boundary on to follow the fine branches. Tap + to speed up or − to slow down and eventually reverse. Press Space to pause. Overview pulls back to reveal where you are, then returns to the same detail.
+
+**Try a different path.** Drag to pan, scroll or pinch over a point, or double-click to center it. Free exploration has a depth limit. Follow boundary returns to a guided path. At extreme depths the guide uses repeating local patterns to keep the journey going.
+
+**Change the light.** Try Silk with Water reflections for a soft shimmer, or Filaments with Crystal glass for sharp highlights. Slow palette fade blends colors while the composition stays in place. Tour adds a slow drift. Surprise me picks a fresh combination. These lighting effects simulate reflections and refraction.
+
+**Make room for the image.** Press F for fullscreen and H to hide controls. Use Show controls, H or Esc to bring them back. With the controls visible, Esc returns to Studio.
+
+### Explore in 3D
+
+![Menger, Power bulb, Box reef, Crystal and Coral](art/worlds.jpg)
+
+Choose a thumbnail at the start of Atlas or open **Lab → Shape or Color → 3D worlds**. Drag to orbit, use the wheel to zoom and switch on Flight to move closer. Reverse to back out. Adjust Shape and Fog to change the silhouette and atmosphere.
+
+| Start with | Try this |
+|---|---|
+| Menger | Choose Stone and orbit slowly to look through the openings. |
+| Power bulb | Pair Alloy with Liquid metal and follow the light across the ridges. |
+| Box reef | Add fog and try Water reflections for a submerged cavern. |
+| Crystal | Use Crystal glass and a cool palette to pick out the facets. |
+| Coral | Try Clay with a warm palette, then change Shape to curl the branches. |
+
+### Save a journey
+
+- **Orbit Lab** pairs Mandelbrot on the left with Julia on the right. Drag on the left and watch the right side change. The gold line traces the orbit. Choose Explore this point to move there.
+- **Bookmark** saves a view in this browser. **Recall** restores it. In **Routes & share**, add a view, explore another and add it too. Move stops up, set how long to linger and play the loop. Pause to end it.
+- **Copy view** or **Copy route** creates a text code. Paste it into Routes & share on another device and choose Load code. Imported routes append to your list. Audio stays on your device.
+- **Photo** lets you choose the frame, preview a thirds grid and add a caption. Original saves the current render. Higher resolutions redraw the picture in tiles. Close the dialog to cancel.
+
+Fast motion, flashing images and rapid changes may cause discomfort or nausea. Keep movement gentle and stop if you feel unwell.
+
+## Music and frequencies
+
+![The Frequencies panel with Alpha selected](art/sound.jpg)
+
+Press **M** in Studio or Deep Dive. Start quietly. **Done** closes the panel while the sound continues. **Space** pauses the picture independently. Reopen Frequencies and choose **Stop** to disconnect sound.
+
+### Rhythmic pulses
+
+Select **Delta** for a slow swell, **Theta** for a gentle rhythm or **Alpha** for an even pulse. **Beta** and **Gamma** make the sound progressively more textured. Adjust the rate and volume, then press Play. Each preset varies the loudness of an audible tone. The names describe listening options and make no health claims.
+
+### Crystal singing bowls
+
+Select a chapter to jump straight into the recording. The public download asks for your own copy of *All 9 Solfeggio Frequencies Crystal Singing Bowls, Full Body Healing, Full Body Aura Cleanse*. The recording is not bundled. Choose the matching 90-minute file once per session. Other editions may have different timings. Playback continues into the next chapter.
+
+| Chapter | Starts at |
+|---|---|
+| Comfort · 174 Hz | 0:00 |
+| Stillness · 285 Hz | 10:00 |
+| Release · 396 Hz | 20:00 |
+| Transition · 417 Hz | 30:00 |
+| Renewal · 528 Hz | 40:00 |
+| Connection · 639 Hz | 50:00 |
+| Clarity · 741 Hz | 60:00 |
+| Introspection · 852 Hz | 70:00 |
+| Presence · 963 Hz | 80:00 |
+
+These labels identify sections of a layered recording. You will hear several pitches and overtones together.
+
+### Play your own music
+
+Expand **Your own audio & visual response**. Use **Open file** for a local song. For a browser tab, start the music there, choose **Share tab audio**, select the tab and enable audio sharing. The app analyzes sound locally. Stop playback in the source tab separately.
+
+Try raising Bass for broad pulses, Mids for bending curves and Treble for glints along fine edges. Lower Sensitivity if the image changes too quickly. Zen softens the Studio view.
 
 ## First light
 
@@ -33,15 +102,15 @@ Download the project ZIP, extract it and open **Fractal.html** in a desktop brow
 
 | Location | Control | Action |
 | --- | --- | --- |
-| Top right | Atlas | Search 100 presets by scene, formula or finish. Scroll to load previews. Select a tile to leave Autopilot and open the scene. |
+| Top right | Atlas | Open a 3D world or search Studio presets by scene, formula or finish. Scroll to load previews. Select a tile to leave Autopilot and open the scene. |
 | Top right | My DNA | Open your local collection, import a file or set mutation locks. |
-| Top right | Camera · ? · corners | Download the current canvas as PNG, open the Quick guide or toggle full screen. |
+| Top right | Camera · ? · corners | Frame a photo, open Help or toggle full screen. |
 | Lab header | Undo · Reset scene | Undo steps back through up to 60 saved changes. Reset reloads the preset at the current index, including its original styling. |
 | Lab edge | Chevron · Lab | Collapse the panel or bring it back. On narrow screens it starts closed. Scroll inside the panel for more controls. |
 | Lab footer | Surprise me · bookmark | Generate a variation or save the current DNA. Locks live in My DNA. |
 | Right rail | + · − · target | Zoom by a factor of 1.35 per click. The readout shows magnification. The target restores the preset center, zoom and angle while keeping your edits. |
 | Bottom dock | Previous · play/pause · next | Step through the preset sequence or freeze visual time. Atlas lists new scenes first, so its order differs from playback. |
-| Bottom dock | Speed · Autopilot · arrow · Music | Choose a time multiplier, start automatic changes, pick their timing or connect sound. |
+| Bottom dock | Speed · Autopilot · arrow · Frequencies | Choose a time multiplier, start automatic changes, pick their timing or connect sound. |
 | Lower corner | Leaf · eye | Zen slows and dims the scene and reduces pointer force. The eye hides controls. Move the pointer and use the eye again to restore them. |
 | Status | FPS · resolution | Read the approximate rendering rate and canvas size. Some labels disappear in compact layouts. |
 | Dialogs | × · outside · Esc | Dismiss the dialog. Visual time pauses while a dialog is open. Sound can continue. |
@@ -49,6 +118,8 @@ Download the project ZIP, extract it and open **Fractal.html** in a desktop brow
 Hover to disturb, click for a burst and right-click to reverse its sign. Drag left to pan. Roll the wheel over a detail to zoom from 0.18× to 2,000×. With Symmetry above 1, wheel zoom stays centered. Close the Lab before framing a final shot because layout changes can shift the center.
 
 ## Shape and the camera
+
+**Sequence** chains shape operations in order. Try swapping two steps to see how the edges change. The light dropdown in Shape and Color adds metallic, glass or water effects over your chosen finish.
 
 An **orbit** is the path one pixel takes as the formula repeats. Change **Formula** to load a suitable starting position and coefficients for another family. Your current finish and secondary field can still affect the result. Pick an Atlas tile for a complete preset.
 
@@ -242,26 +313,6 @@ Choose a **Secondary field** from the dropdown or click **Browse 26 fields** to 
 | Fractals | Tricorn orbit | A second conjugate orbit evolves alongside the main fractal. |
 | Astrophysics | Three bodies | Three gravitating masses evolve from figure-eight initial conditions. Their field bends the orbit. |
 
-## Music
-
-Press **M** and choose one source. Start a track before adjusting the response. Reopen Music to read the Bass, Mids and Highs meters. Close the dialog to see full motion again.
-
-| Source or action | How it works |
-| --- | --- |
-| Open file | Choose a browser-supported audio file. Reopen Music to use the built-in player for playback, seeking and volume where available. |
-| Share tab audio | Start playback in another tab. Select that tab in the browser picker, enable audio sharing and confirm. The browser requests a display stream. Fractal analyzes its audio locally. |
-| Classical · synth arrangements | Select Prelude in C major, Canon in D or Ode to Joy to hear a built-in synthesized example. Selecting a new source replaces the previous one. |
-| Stop audio | Disconnect the current source and clear its response. A shared tab can keep playing independently. Pausing visuals alone leaves the audio running. |
-
-| Control | Range | What to try |
-| --- | --- | --- |
-| Sensitivity | 0 to 2 | Global visual gain. Start at 0.65. Reduce it if every band stays high. |
-| Bass · branching | 0 to 2 | Emphasize broad branching from low frequencies, roughly 35–240 Hz. |
-| Mids · curvature | 0 to 2 | Emphasize bending and curvature, roughly 240–2,500 Hz. |
-| Treble · filaments | 0 to 2 | Emphasize fine filaments, roughly 2,500–15,000 Hz. |
-
-> **Tip** · For a controlled test, set Mids and Treble to zero. Listen for a low pulse and watch a single edge. Bring the other two bands up one at a time. Music drives the orbit while the camera can remain still.
-
 ## Save, mutate and share
 
 | What you need | Where to click | What survives |
@@ -299,7 +350,7 @@ For each experiment, search Atlas for the exact scene, select its unsuffixed til
 | Magma drift · rosette | Shape → More parameters → Symmetry 9. Color → Embers, Lava. Life → Animation speed 0.25×. | Repeated flame tips change while the center stays fixed. Try Symmetry 5. |
 | Spiral Tide · living reef | Fusion → Gray-Scott, Modulate, strength 0.35. Touch → Living field, Radius 0.08. Click twice near an edge. | Wait for a reaction front to develop. Keep playback running. |
 | Lotus · petals | Fusion → Gielis superformula, Morph, strength 0.18. Color → Basins. Shape → Power 7. | The borders between root regions shift. Increase strength in small steps. |
-| Blue Orbit · bass study | Music → Open file. Set Sensitivity 0.65, Bass 1.2, Mids 0.35, Treble 0.15. Life → both camera controls 0. | Close Music. Watch a branch during a low note. Switch off audio to compare. |
+| Blue Orbit · bass study | Frequencies → Your own audio & visual response → Open file. Set Sensitivity 0.65, Bass 1.2, Mids 0.35, Treble 0.15. Life → both camera controls 0. | Close Frequencies. Watch a branch during a low note. Switch off audio to compare. |
 
 ## Shortcuts and fixes
 
@@ -309,7 +360,7 @@ For each experiment, search Atlas for the exact scene, select its unsuffixed til
 | ← / → | Previous or next scene. |
 | + / − | Zoom in or out. |
 | A | Toggle Autopilot. |
-| M | Open Music. |
+| M | Open Frequencies. |
 | Z | Toggle Zen. |
 | R | Surprise me. |
 | S | Save DNA. |
@@ -317,7 +368,7 @@ For each experiment, search Atlas for the exact scene, select its unsuffixed til
 | L | Collapse or expand the Lab. |
 | F | Toggle full screen. |
 | H | Hide or reveal controls. |
-| ? | Open the Quick guide. |
+| ? | Open Help. |
 | Esc | Dismiss a dialog or leave the hidden-controls view. Your browser may exit full screen first. |
 
 If a shortcut does nothing, close the dialog and click a blank area of the Lab. Selectors, text fields, sliders and the audio player can keep keyboard focus.
@@ -330,7 +381,7 @@ If a shortcut does nothing, close the dialog and click a blank area of the Lab. 
 | Nothing moves | Close open dialogs. Press Play if the browser requested reduced motion. Raise Evolution depth and Evolution rate. |
 | The image keeps changing | Stop Autopilot and sound. Choose Touch → Off. For a still, press Space. Feedback depends on prior frames. |
 | Low frame rate | Choose Adaptive, lower Iterations and switch to No secondary field. Reduce window size if needed. |
-| No audio response | Check that the source is playing and the meters move. Share a tab with audio enabled or try a local file. Close Music to resume the visuals. |
+| No audio response | Check that the source is playing and the meters move. Share a tab with audio enabled or try a local file. Close Frequencies to resume the visuals. |
 | All black or all white | Use Center camera, reduce Field strength and try Classic. Reset scene if needed. Zoom out when a single region fills the screen. |
 | Missing favorites | Reopen the same file in the same browser profile. If local storage is unavailable or was cleared, import an exported JSON copy. |
 | PNG looks different | Hiding the controls can recenter the view. Set the final layout first, pause, then export. |

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="darkreader-lock">
-<title>FRACTAL · Living Mathematics</title>
+<title>Fractal Atlas</title>
 <style>:root{font:14px "Segoe UI",system-ui,sans-serif;color:#f5f7fc;--bg:#0b1019e8;--line:#ffffff1c;--light:#a3f4e2;--muted:#a3afc0;--margin:clamp(16px,2.25vw,40px);--width:330px;--left:calc(var(--width) + var(--margin));color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:#050911;user-select:none;overflow:hidden}
@@ -192,16 +192,60 @@ dialog:has(#tiles) .heading{position:sticky;top:0;background:#0e1521;z-index:2}
 #tiles strong,#tiles small{padding:0 10px;overflow:hidden;text-overflow:ellipsis}
 #tiles button:hover,#tiles button[aria-pressed=true]{outline:2px solid #8feada}
 .tools #atlas{font-size:14px;width:auto;padding:0 10px;color:#a0f4e2}
+
+#voyage{position:fixed;inset:0;z-index:500;background:#070e17;color:white}
+#deep{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#vTop,#vDock,#vRead,#vPanel,#vReveal{position:absolute;background:#09131fef;border:1px solid #ffffff25;border-radius:16px;padding:6px}
+#vTop{left:16px;top:16px;display:flex}
+#vPanel{top:78px;left:16px;width:min(286px,92vw);max-height:calc(100% - 174px);overflow:auto;padding:16px;scrollbar-width:thin}
+#vPanel label{display:grid;gap:5px;margin:11px 0;color:#bcd0dd;font-size:13px}
+#vPanel select,#captionText{padding:8px;background:#172737;color:white;border:1px solid #ffffff26;border-radius:8px;appearance:auto;width:100%;height:36px}
+#vPanel button,#voyage button{display:inline-flex;background:#213349;padding:0 11px;margin:2px;font-size:13px;height:34px}
+#vPanel p{font-size:12px;line-height:1.5;color:#b5c8d9}
+#vRead{right:16px;top:16px;padding:13px;color:#b4ffeb;font:14px Consolas,monospace;pointer-events:none}
+#vDock{bottom:22px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#voyage button[aria-pressed=true],#voyage #vRun,#voyage #leave{background:#9bf1dc;color:#092328}
+#voyage #vReveal{display:none;right:15px;bottom:22px;opacity:.2}
+#voyage.hiddenUI>:not(canvas){display:none}
+#voyage.hiddenUI #vReveal{display:block}
+#voyage #vReveal:hover{opacity:1}
+.tools #dive{width:auto;color:#10232c;background:#9bf1dc;font-size:14px;padding:0 10px}
+@media(max-width:740px){#vRead{top:auto;bottom:82px;right:8px;font-size:12px}#vPanel{max-height:calc(100% - 220px)}#voyage button{padding:0 7px}.brand small{display:none}.tools #dive{font-size:12px;padding:0 6px}.brand{font-size:0;gap:0}}
+
+#voyage #vPanel button[aria-pressed=true]{color:#092328}#vPanel select{position:static;opacity:1}#vPanel input[type=range]{width:100%}#vPanel button{max-width:100%}#voyage button[aria-pressed=true]{color:#092328!important}
+
+#corner #zen{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:78px;height:39px;padding:0 14px;border-radius:20px;font-size:14px;line-height:1}
+#corner #zen svg{flex:0 0 19px;height:19px;width:19px;color:var(--light)}
+.brand{letter-spacing:1px;line-height:1.05}
+.tools #dive{width:auto;padding:0 10px}
+.tones select,.tripCode{display:block;position:static;width:100%;background:#192638;color:white;border:1px solid #395061;padding:10px;border-radius:10px;opacity:1;appearance:auto}
+.tones strong{display:block;font-size:34px;color:var(--light);margin-top:15px}
+.tones input[type=range]{width:100%;margin:12px 0}.tones output{float:right}
+.tones #tonePlay{background:var(--light);color:#092328;opacity:1}.tones summary{cursor:pointer}
+#labPair{display:flex;gap:6px}#labPair canvas{position:static;width:49%;height:auto;aspect-ratio:1;touch-action:none;border-radius:10px;cursor:crosshair}
+@media(max-width:520px){.brand{font-size:13px;max-width:90px}.brand #logo{width:22px;flex:none}.tools #dive{width:45px;white-space:normal;padding:0 3px}.tools button,#library{width:30px}.tools{gap:2px}#corner #zen{min-width:64px;padding:0 8px}}
+
+.tools #dive{background:linear-gradient(115deg,#baffea,#56e4ea);border:1px solid #d2fff3;color:#052538;font-weight:750;box-shadow:0 0 20px #34e9cc55}
+#vBrand{position:absolute;right:20px;top:14px;font-size:17px;font-weight:600;text-shadow:0 1px 6px #000}
+#vBrand b{color:var(--light)}
+#vRead{top:44px}
+#voyage.hiddenUI #vReveal{display:inline-flex;opacity:.84;z-index:10;background:#101d2c;border:1px solid #cefffc66}
+#voyage #vRandom{width:100%;font-weight:bold;color:#092328;background:var(--light)}
+#vPanel .fadeRow{display:flex;align-items:center;gap:7px}
+#vCycle{appearance:auto;accent-color:var(--light)}
+#labOptics{position:static;display:block;opacity:1;appearance:auto;width:55%;height:38px;border-radius:10px;background:#182436;padding:4px}
+.caution,#vPanel p.caution{font-size:11px;color:#a5b6c4;line-height:1.4}
+@media(max-width:740px){#vRead{top:auto}#vBrand{font-size:13px;right:10px;top:66px}#vPanel{top:89px}}
 </style>
 </head>
 <body>
 <canvas id="view" aria-label="Move to disturb the orbit, drag to pan, scroll to zoom."></canvas>
 <div id="shade"></div>
 <header>
-  <div class="brand"><svg id="logo" viewBox="-24 -24 48 48"></svg>FRACTAL <small>v0.3</small></div>
+  <div class="brand"><svg id="logo" viewBox="-24 -24 48 48"></svg>Fractal Atlas <small>v0.4</small></div>
   <div class="tools">
-    <button id="atlas">Atlas</button><button id="library" data-icon="dna">My DNA</button>
-    <button id="shot" data-icon="camera" title="Save PNG"></button>
+    <button id="dive">Deep Dive</button><button id="atlas">Atlas</button><button id="library" data-icon="dna">My DNA</button>
+    <button id="shot" data-icon="camera" title="Photo studio"></button>
     <button id="help" data-icon="help" title="Guide & shortcuts"></button>
     <button id="full" data-icon="full" title="Full screen (F)"></button>
   </div>
@@ -228,7 +272,7 @@ dialog:has(#tiles) .heading{position:sticky;top:0;background:#0e1521;z-index:2}
   <button id="auto" data-icon="orbit" aria-pressed="false" title="Autopilot (A)">Autopilot<span class="switch"></span></button>
   <button id="timing" data-icon="down" title="Autopilot profiles"></button>
   <i></i>
-  <button id="music" data-icon="sound" title="Reactive music (M)">Music</button>
+  <button id="music" data-icon="sound" title="Frequencies (M)" aria-label="Frequencies">Frequencies</button>
  </div>
 </div>
 <div class="glass" id="zoom">
@@ -245,6 +289,40 @@ dialog:has(#tiles) .heading{position:sticky;top:0;background:#0e1521;z-index:2}
 <noscript>Enable JavaScript to explore the scenes.</noscript>
 <script>
 'use strict';
+let labLight=0;
+const lightOptions='<option>Original</option><option>Liquid metal</option><option>Crystal glass</option><option>Water reflections</option>';
+const lightShader=`
+uniform int optics;
+uniform float lightTime;
+vec3 shine(vec3 base,vec2 pos,vec3 n,vec3 eye){
+ if(optics==0)return base;
+ if(optics==3){
+  vec2 a=pos*vec2(13.,65.);
+  n=normalize(n+vec3(.13*sin(a.x+sin(a.y)+lightTime),.32*sin(a.y+2.*sin(a.x*.61+lightTime)+lightTime)+.11*cos(a.y*2.4-lightTime),.14));
+ }
+ vec3 r=reflect(eye,n);
+ float edge=pow(1.-clamp(abs(dot(eye,n)),0.,1.),3.);
+ float h=r.y+.13*sin(r.x*5.);
+ float strip=exp(-abs(h-.35)*15.)+.65*exp(-abs(r.x+.42)*21.);
+ vec3 env=mix(vec3(.045,.068,.12),vec3(.81,.86,.99),smoothstep(-.18,.1,h));
+ env*=.22+.65*abs(sin(3.8*h));
+ env+=strip*vec3(1.2,1.12,1.)+pow(max(dot(r,normalize(vec3(.4,.55,.72))),0.),70.)*1.7;
+ if(optics==1)return mix(base,env*(.48+.96*base),.78)+edge*.2;
+ if(optics==2){
+  vec3 b=refract(eye,n,.68);
+  float caustic=pow(.5+.5*sin(10.*b.x+6.*b.y),12.);
+  return mix(base*.9+vec3(.03,.08,.115)+.21*caustic,env,.12+.76*edge)+strip*.32;
+ }
+ return mix(base,env*vec3(.69,.92,1.17),.28+edge*.45)+.16*strip;
+}
+vec3 relief(vec3 base,vec2 pos){
+ float l=dot(base,vec3(.3,.59,.11));
+ vec2 g=vec2(dFdx(l),dFdy(l))/max(fwidth(pos),vec2(.00001));
+ vec3 n=normalize(vec3(-g*.038,1.));
+ return shine(base,pos,n,normalize(vec3(pos-.5,-1.)));
+}`;
+const caution='Fast motion, flashing images and rapid changes may cause discomfort or nausea. Keep movement gentle and stop if you feel unwell.';
+
 // Each scene has its own camera, settings and animation clock.
 const palettes = [
  ['Boreal Tide','050812','081934','115781','36d8ce','e2fff1','ffbb77','bf5060','462152','11132d'],
@@ -379,7 +457,7 @@ for(let j=0;j<83;j++){
  {finish:artOverrides?.[1]??style,fold:artOverrides?.[3]??symmetry,driver:0,activity:zoom>10?.12:.32,flow:.012,frequency:alt?1.34:1,warp:alt?.12:0}]);
 }
 
-const base = {finish:0,iterations:156,bail:6,memory:-.5,frequency:1,phase:0,brightness:1,saturation:1,
+const base = {chain:0,shade:.48,noiseFx:.009,stepsFx:0,hueFx:0,edgeFx:0,lightFx:0,finish:0,iterations:156,bail:6,memory:-.5,frequency:1,phase:0,brightness:1,saturation:1,
   contrast:1,glow:.55,flow:.052,spin:0,breath:0,warp:0,fold:1,stretch:1,
   driver:1,fusion:2,mix:.53,detail:1,activity:.72,tempo:.65,quality:0,
   fluid:1,force:.82,viscosity:.48,radius:.105,propagation:.7,decay:.54,
@@ -394,7 +472,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function different(n,last){return (last+1+Math.floor(Math.random()*(n-1)))%n}
 function mutate(s,locks){
   const next={...s}, other=preset(different(scenes.length,s.index));
-  if(!locks.shape)for(const k of ['family','re','im','x','y','zoom','angle','index','name','power','iterations','drift','memory','bail','fold','stretch','warp','driver','fusion','mix','detail'])next[k]=other[k];
+  if(!locks.shape)for(const k of ['chain','family','re','im','x','y','zoom','angle','index','name','power','iterations','drift','memory','bail','fold','stretch','warp','driver','fusion','mix','detail'])next[k]=other[k];
   if(!locks.color)Object.assign(next,{finish:different(finishes.length,s.finish),palette:different(palettes.length,s.palette),phase:Math.random(),frequency:.75+Math.random()*.65});
   if(!locks.motion)Object.assign(next,{activity:.48+Math.random()*.48,tempo:.4+Math.random()*.65,flow:Math.random()*.11,speed:.5+Math.random()*.8});
   if(!locks.water)Object.assign(next,{viscosity:.2+Math.random()*.67,force:.3+Math.random()*.68,radius:.05+Math.random()*.11});
@@ -699,10 +777,14 @@ precision highp float;
 precision highp int;
 in vec2 uv;
 out vec4 color;
+${lightShader}
 uniform sampler2D water,previous;
 uniform vec2 pixel,center,coef,origin; uniform vec3 dx;
 uniform vec3 pal[9];
 uniform vec4 view,shape,tone,ink,liquid;
+uniform int seq[8],seqLen;
+uniform vec4 fx;
+uniform vec2 lamp;
 uniform int finish,kind,limit,degree,folds;
 uniform float transition;
 const float TAU=6.283185307;
@@ -826,6 +908,17 @@ void main(){
       if(kind==24)b+=divideC(vec2(.11,.04),a);
       if(kind==25)b+=divideC(vec2(.085,0.),mul(a,a)-vec2(.28,0.));
       if(kind==28)b+=divideC(vec2(.033,0.),mul(a,a));
+      if(seqLen>0){
+       int op=seq[i%max(1,seqLen)];
+       vec2 u=op==3?abs(a):op==7?vec2(abs(a.x),a.y):a;
+       b=mul(u,u);
+       if(op==2)b=mul(b,u);
+       if(op==4)b.x=abs(b.x);
+       if(op==5)b.y=-b.y;
+       if(op==6)b=abs(b)*vec2(1.,-1.);
+       if(op==8)b+=shape.y*old;
+       if(op==9)b=mul(b,b);
+      }
       b+=c;
       if(kind==7){
        vec2 frac=divideC(mul(a,a)+c-vec2(1.,0.),2.*a+c-vec2(2.,0.));
@@ -926,10 +1019,20 @@ void main(){
   }
   col=mix(vec3(dot(col,vec3(.2126,.7152,.0722))),col,tone.w);
   col=pow(max(vec3(.001),col),vec3(ink.x))*tone.z;
-  col*=1.-.48*smoothstep(.24,1.22,length(uv-origin));
-  col+=(hash(gl_FragCoord.yx)-.5)*.009;
+  if(fx.w!=0.){
+   vec3 axis=vec3(.57735027);
+   col=col*cos(fx.w)+cross(axis,col)*sin(fx.w)+axis*dot(axis,col)*(1.-cos(fx.w));
+  }
+  if(fx.z>=2.)col=round(col*(fx.z-1.))/(fx.z-1.);
+  if(lamp.x>0.||lamp.y!=0.){
+    vec2 slope=vec2(dFdx(t),dFdy(t));
+    col+=lamp.x*smoothstep(.001,.05,length(slope));
+    if(lamp.y!=0.)col*=1.+.5*dot(normalize(slope+vec2(.000001)),vec2(cos(lamp.y),sin(lamp.y)))*smoothstep(.0,.008,length(slope));
+  }
+  col*=1.-fx.x*smoothstep(.24,1.22,length(uv-origin));
+  col+=(hash(gl_FragCoord.yx)-.5)*fx.y;
   if(transition<1.)col=mix(texture(previous,uv).rgb,col,smoothstep(0.,1.,transition));
-  color=vec4(col,1.);
+  color=vec4(relief(col,uv),1.);
 }`;
 function camera(s,bands){
   const a=s.time;
@@ -972,7 +1075,7 @@ class Renderer {
   draw(s,field,origin,bands,fade,env={}){
     const {gl,loc}=this,w=gl.canvas.width,h=gl.canvas.height;
     gl.viewport(0,0,w,h);
-    gl.uniform1i(loc('driver'),s.driver);
+    gl.uniform1i(loc('optics'),labLight);gl.uniform1f(loc('lightTime'),s.time||0);gl.uniform1i(loc('driver'),s.driver);
     gl.uniform1i(loc('method'),s.fusion);
     gl.uniform4f(loc('fusionData'),s.mix,s.detail,0,s.activity);
     const p=env.pointer||{};
@@ -997,6 +1100,10 @@ class Renderer {
     gl.uniform4fv(loc('view'),camera(s,bands));
     gl.uniform4f(loc('shape'),s.bail,s.memory,s.warp,s.stretch);
     gl.uniform4f(loc('tone'),s.frequency,s.phase+s.time*s.flow*.19,s.brightness,s.saturation);
+    gl.uniform4f(loc('fx'),s.shade,s.noiseFx,s.stepsFx,s.hueFx*Math.PI/180);
+    gl.uniform2f(loc('lamp'),s.edgeFx,s.lightFx*Math.PI/180);
+    const seq=s.chain?String(s.chain).split('').map(Number):[];
+    gl.uniform1i(loc('seqLen'),seq.length);if(seq.length)gl.uniform1iv(loc('seq[0]'),new Int32Array(seq));
     gl.uniform4f(loc('ink'),s.contrast,s.glow,0,0);
     gl.uniform4f(loc('liquid'),s.fluid?s.force:0,s.fluid,s.radius,0);
     gl.uniform3fv(loc('pal[0]'),this.palettes[s.palette]);
@@ -1013,62 +1120,123 @@ class Renderer {
   }
 }
 
-// Short original synthesizer arrangements of public-domain compositions.
-// Pitch numbers are semitone offsets from MIDI 0. No recordings or samples.
-const scores=[
- {name:'Prelude in C major',by:'J. S. Bach',bpm:68,
-  chords:[[48,52,55,60,64],[48,50,57,62,65],[47,50,55,62,65],[48,52,55,60,64],
-   [48,52,57,64,69],[48,50,54,57,62],[47,50,55,62,67],[47,48,52,55,60],
-   [45,48,52,55,60],[38,45,50,54,60],[43,47,50,55,59],[43,46,52,55,61],
-   [41,45,50,57,62],[41,44,50,53,59],[40,43,48,55,60],[43,47,50,55,59],[48,52,55,60,64]],
-  pattern:[0,1,2,3,4,2,3,4,0,1,2,3,4,2,3,4]},
- {name:'Canon in D',by:'Johann Pachelbel',bpm:64,
-  chords:[[38,45,50,54,57],[33,40,45,49,52],[35,42,47,50,54],[30,37,42,45,49],
-   [31,38,43,47,50],[38,45,50,54,57],[31,38,43,47,50],[33,40,45,49,52]],
-  pattern:[0,2,3,4,1,2,3,4],lead:[78,76,74,73,71,69,71,73,74,73,71,69,67,66,67,64]},
- {name:'Ode to Joy',by:'Ludwig van Beethoven',bpm:88,
-  chords:[[48,55,60,64],[43,50,55,59],[48,55,60,64],[43,50,55,59],
-  [48,55,60,64],[43,50,55,59],[43,50,55,59],[48,55,60,64],
-  [43,50,55,59],[48,55,60,64],[43,50,55,59],[43,50,55,59],
-  [48,55,60,64],[43,50,55,59],[43,50,55,59],[48,55,60,64]],
-  pattern:[0,1,2,1,0,1,3,1],melody:[
-   [64,64,65,67],[67,65,64,62],[60,60,62,64],[64,62,62,0],
-   [64,64,65,67],[67,65,64,62],[60,60,62,64],[62,60,60,0],
-   [62,62,64,60],[62,64,65,64],[60,62,64,65],[64,62,60,62],
-   [64,64,65,67],[67,65,64,62],[60,60,62,64],[62,60,60,0]]}
-];
-function playScore(ctx,index,analyser){
- const score=scores[index],beat=60/score.bpm,bar=beat*(score.lead?2:4);
- const bus=ctx.createGain();bus.gain.value=.52;
- bus.connect(ctx.destination);bus.connect(analyser);
- function note(midi,at,duration,level){
-  if(!midi)return;
-  const freq=440*2**((midi-69)/12);
-  for(const [harmonic,gain] of [[1,1],[2,.23],[3,.065]]){
-   const oscillator=ctx.createOscillator(),env=ctx.createGain();
-   oscillator.frequency.value=freq*harmonic;
-   env.gain.setValueAtTime(.00001,at);
-   env.gain.exponentialRampToValueAtTime(level*gain,at+.035);
-   env.gain.exponentialRampToValueAtTime(.00001,at+duration);
-   oscillator.connect(env);env.connect(bus);oscillator.start(at);oscillator.stop(at+duration+.01);
+let bowlData=null,bowlActive=false;
+function bowlFile(){
+ if(!bowlData){
+  const el=$('albumData');
+  if(!el)throw Error('Open Fractal-Atlas.html for the included recording.');
+  const data=el.textContent,parts=[];
+  for(let i=0;i<data.length;i+=262144){
+   const raw=atob(data.slice(i,i+262144)),buf=new Uint8Array(raw.length);
+   for(let j=0;j<raw.length;j++)buf[j]=raw.charCodeAt(j);
+   parts.push(buf)
   }
+  bowlData=new Blob(parts,{type:'audio/mpeg'});el.remove()
  }
- let t=ctx.currentTime+.06,k=0;
- function schedule(){
-  if(t<ctx.currentTime)t=ctx.currentTime+.03;
-  while(t<ctx.currentTime+1.2){
-   const chord=score.chords[k%score.chords.length];
-   score.pattern.forEach((v,i)=>note(chord[v],t+i*bar/score.pattern.length,beat*(i===0?3.7:2.2),score.melody?.06:.115));
-   if(score.lead)note(score.lead[k%score.lead.length],t,bar*1.85,.15);
-   if(score.melody)score.melody[k%score.melody.length].forEach((v,i)=>note(v,t+beat*i,beat*2,.16));
-   k++;t+=bar;
-  }
- }
- schedule();
- const timer=setInterval(schedule,350);
- return ()=>{clearInterval(timer);bus.gain.setTargetAtTime(0,ctx.currentTime,.022);setTimeout(()=>bus.disconnect(),180)};
+ return bowlData
 }
-
+function stamp(v){return Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0')}
+function bowlProgress(){
+ if(!bowlActive)return;
+ const t=audio.player.currentTime,k=Math.min(8,Math.floor(t/600));
+ if(choice!==5+k&&!audio.player.seeking){choice=5+k;hz=tonePresets[choice][0];if($('freqList'))$('freqList').selectedIndex=choice}
+ if($('toneValue')&&choice>=5){
+ $('toneValue').textContent=hz+' Hz';
+ $('toneDesc').textContent=tonePresets[choice][1];
+ $('toneInfo').textContent='Crystal singing bowls · '+stamp(t)+' / 90:00';
+ $('tonePlay').disabled=false;$('tonePlay').textContent=audio.player.paused?'Resume':'Pause'
+ }
+}
+const tonePresets=[
+ ['Delta','Deep rest · slow',.5,4,2],['Theta','Meditation · creativity',4,8,6],
+ ['Alpha','Calm alertness',8,12,10],['Beta','Focus · analysis',12,30,18],
+ ['Gamma','Intense attention',30,120,40],
+ [174,'Comfort'],[285,'Stillness'],[396,'Release'],[417,'Transition'],[528,'Renewal'],[639,'Connection'],[741,'Clarity'],[852,'Introspection'],[963,'Presence']
+];
+let choice=2,hz=10,loudness=15,toneBus=null;
+function toneSource(ctx,index,value,level,fft){
+ const t=ctx.currentTime,out=ctx.createGain(),osc=[];
+ out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(level*.001,t+.15);
+ out.connect(ctx.destination);out.connect(fft);
+ function wave(f,node,param='frequency'){
+  const o=ctx.createOscillator();o.frequency.value=f;o.connect(node);o.start();osc.push(o);return o
+ }
+ const pulse=index<5;
+ const amp=ctx.createGain();amp.gain.value=pulse?.62:1;amp.connect(out);
+ const carrier=wave(pulse?220:value,amp);
+ let mod;
+ if(pulse){
+  const amount=ctx.createGain();amount.gain.value=.38;amount.connect(amp.gain);
+  mod=wave(value,amount)
+ }
+ return {carrier,mod,volume:v=>out.gain.setTargetAtTime(v*.001,ctx.currentTime,.035),
+ stop(){const now=ctx.currentTime;out.gain.cancelScheduledValues(now);out.gain.setTargetAtTime(0,now,.018);
+ osc.forEach(o=>o.stop(now+.12));carrier.onended=()=>out.disconnect()}}
+}
+function soundMenu(){
+ const labels=tonePresets.map(([n,desc,a,b],i)=>'<option value="'+i+'">'+(a?n+' · '+a+'–'+(i===4?'100+':b):n)+' Hz — '+desc+(a?'':' · '+stamp((i-5)*600)+'–'+stamp((i-4)*600))+'</option>');
+ popup('Frequencies',`<div class="tones">
+ <select id="freqList" aria-label="Frequency"><optgroup label="Rhythmic pulses">${labels.slice(0,5).join('')}</optgroup><optgroup label="Crystal singing bowls">${labels.slice(5).join('')}</optgroup></select>
+ ${!bowlData&&!$('albumData')?'<p id="localNote">Bowls chapters use your copy of All 9 Solfeggio Frequencies Crystal Singing Bowls (90 minutes). Select a chapter to choose the file.</p>':''}<input type="file" accept="audio/*" id="localBowls" hidden><strong id="toneValue"></strong><div id="toneDesc"></div>
+ <input type="range" id="pulseRate" aria-label="Pulse rate" step=".5">
+ <p id="toneInfo"></p>
+ <label>Volume <output id="volNum">${loudness}%</output><input id="toneVolume" type="range" value="${loudness}" min="0" max="100"></label>
+ <div class="row"><button class="boxed" id="tonePlay">Play</button><button class="boxed" id="stopSound">Stop</button><button class="boxed" id="toneDone">Done</button></div>
+ <p>Start low. These are listening suggestions, not medical effects.</p>
+ <details><summary>Your own audio & visual response</summary>
+ <button id="file" class="boxed">Open file</button> <button id="share" class="boxed">Share tab audio</button>
+ <div id="player"></div><div id="levels"></div>${sliders(['sensitivity','bass','mid','high'])}</details><div role="status" id="toneError"></div></div>`);
+ const list=$('freqList'),slider=$('pulseRate');
+ function sync(){
+  const [name,desc,a,b]=tonePresets[choice];
+  list.selectedIndex=choice;slider.hidden=!a;slider.style.display=a?'block':'none';
+  if(a){slider.min=a;slider.max=b;slider.value=hz}
+  $('toneValue').textContent=hz+' Hz';
+  $('toneDesc').textContent=(a?name+' · ':'')+desc;
+  $('toneInfo').textContent=a?'Pulse rate on a 220 Hz tone. Adjust the rhythm above.':'Crystal singing bowls · '+stamp((choice-5)*600)+'–'+stamp((choice-4)*600);
+  $('tonePlay').textContent=toneBus?'Playing':'Play';
+  $('tonePlay').disabled=!!toneBus;if(bowlActive)bowlProgress()
+ }
+ async function play(jump=false){
+  try{
+   if(choice>=5){
+    const target=(choice-5)*600;
+    if(!bowlData&&!$('albumData')){$('localBowls').click();return}
+    if(!bowlActive){
+     audio.stop();const ready=audio.start();
+     audio.player.src=audio.url=URL.createObjectURL(bowlFile());
+     bowlActive=true;audio.player.volume=loudness/100;
+     audio.player.ontimeupdate=bowlProgress;audio.player.currentTime=target;await ready
+    }else if(jump)audio.player.currentTime=target;
+    else if(!audio.player.paused){audio.player.pause();bowlProgress();return}
+    else if(audio.player.ended)audio.player.currentTime=target;
+    await audio.player.play();audio.onchange();bowlProgress();return
+   }
+   audio.stop();await audio.start();
+   if(toneBus)return;
+   const bus=toneSource(audio.ctx,choice,hz,loudness,audio.fft);toneBus=bus;
+   audio.release=()=>{bus.stop();toneBus=null};audio.onchange();if($('tonePlay'))sync()
+  }catch(e){$('toneError').textContent=e.message}
+ }
+ $('localBowls').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const probe=new Audio(),url=URL.createObjectURL(file);
+  probe.onerror=()=>{URL.revokeObjectURL(url);$('toneError').textContent='Could not read that recording.'};
+  probe.onloadedmetadata=()=>{URL.revokeObjectURL(url);
+   if(Math.abs(probe.duration-5400)>6){$('toneError').textContent='Please choose the 90-minute recording. For other songs use Open file.';return}
+   bowlData=file;$('toneError').textContent='';$('localNote')?.remove();if(choice>=5)play(true)
+  };probe.src=url
+ };
+ list.onchange=()=>{choice=list.selectedIndex;hz=tonePresets[choice][4]??tonePresets[choice][0];if(choice>=5||toneBus||bowlActive)play(true);sync()};
+ slider.oninput=()=>{hz=+slider.value;if(toneBus?.mod)toneBus.mod.frequency.setTargetAtTime(hz,audio.ctx.currentTime,.02);sync()};
+ $('toneVolume').oninput=e=>{loudness=+e.target.value;$('volNum').textContent=loudness+'%';toneBus?.volume(loudness);if(bowlActive)audio.player.volume=loudness/100};
+ $('tonePlay').onclick=()=>play();
+ $('stopSound').onclick=()=>{audio.stop();sync()};
+ $('toneDone').onclick=()=>modal.close();
+ $('player').append(audio.player);$('file').onclick=()=>$('pick').click();
+ $('share').onclick=async()=>{try{await audio.share();modal.close();running=true;statusUI()}catch(e){$('toneError').textContent=e.message}};
+ wire($('body'));audio.onchange();sync()
+}
 // Audio stays in the browser. Screen pixels are never read or recorded.
 class Spectrum {
   constructor(player){
@@ -1088,11 +1256,8 @@ class Spectrum {
     }
     return this.ctx.resume();
   }
-  async perform(index){
-    this.stop();await this.start();
-    this.score=index;this.release=playScore(this.ctx,index,this.fft);this.onchange();
-  }
   stop(){
+    if(bowlActive){bowlActive=false;this.player.volume=1}
     if(this.release){this.release();this.release=null;this.score=-1}
     this.beat=0;this.color=0;this.phrase=0;
     if(this.stream){
@@ -1197,6 +1362,7 @@ let s=preset(57),tab=0,historyList=[],locks={shape:false,color:false,water:false
 let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,pilot=false,profile=4,interval=span(4),elapsed=0,zen=false,dirty=true;
 let renderer,water,fade=1,fadeDuration=.55,scale=1,origin=[.5,.5],bands=[0,0,0],tipTimer,awakeTimer;
 const settings={
+ chain:['Steps',0,99999999,1],shade:['Vignette',0,1,.01],noiseFx:['Film grain',0,.2,.001],stepsFx:['Posterize · 0 off',0,32,1],hueFx:['Hue shift',-180,180,1],edgeFx:['Edge glow',0,1,.01],lightFx:['Light angle',-180,180,1],
   iterations:['Iterations',16,420,1],power:['Power',2,8,1],re:['Real',-1.6,1.6,.000001],im:['Imaginary',-1.6,1.6,.000001],
   bail:['Escape radius',2,20,.1],memory:['Memory',-1,1,.01],fold:['Symmetry',1,16,1],angle:['Rotation',-180,180,1,'°'],
   stretch:['Aspect',.4,2,.01],warp:['Distortion',0,1,.01],frequency:['Frequency',.1,3,.01],phase:['Phase',0,1,.01],
@@ -1286,12 +1452,12 @@ function panel(){
  const fam=families[s.family],D=drivers[s.driver];
  const primary=`<div class="split"><span class="label">Formula</span><span class="equation">${fam[1]}</span></div>
  ${select('formula',families.map(f=>f[0]),s.family,'Formula')}
- <button class="boxed" id="findDetail">Explore detail ↗</button>
+ <div class="row"><button class="boxed" id="findDetail">Explore detail</button><button class="boxed" id="chainOpen">Sequence</button></div>
  ${sliders(['iterations',...([7,10].includes(s.family)?[]:['power']),'re','im'])}
  <div class="precision">Fine step <select id="increment" aria-label="Fine step">${[.01,.001,.0001,.00001,.000001].map(v=>`<option ${increment===v?'selected':''}>${fmt(v,6)}</option>`).join('')}</select></div>
  <details><summary>More parameters</summary><p>${fam[2]}</p>${sliders([...(s.family===5?[]:['bail']),...(s.family===4?['memory']:[]),'angle','fold','stretch','warp'])}</details>${colorStrip()}`;
  const content=[primary,
-  `<span class="label">Finish</span>${select('finish',finishes,s.finish,'Finish')}<button class="boxed" id="all" style="background:${gradient(s.palette)};text-shadow:0 1px 4px black,0 1px 10px black;font-weight:650">${palettes[s.palette][0]} ${icon('down')}</button>${sliders(['frequency','phase','brightness','saturation','contrast','glow'])}`,
+  `<button class="boxed" id="looks">Effects &amp; saved looks</button><span class="label">Finish</span>${select('finish',finishes,s.finish,'Finish')}<button class="boxed" id="all" style="background:${gradient(s.palette)};text-shadow:0 1px 4px black,0 1px 10px black;font-weight:650">${palettes[s.palette][0]} ${icon('down')}</button>${sliders(['frequency','phase','brightness','saturation','contrast','glow'])}`,
   `<span class="label">Orbit interaction</span>${select('mode',['Off','Living field','Vortex','Attract','Repel','Current','Chaos'],s.fluid,'Pointer force')}<p>Hover to bend the local equation. Sweep faster, trace a circle or hold still. Click for a burst. Right-click to reverse it.</p>${sliders(['force','radius','viscosity','decay','propagation'])}`,
   `<span class="label">Living motion</span>${sliders(['activity','tempo','speed','drift','flow'])}<div class="divider label">Camera · optional</div>${sliders(['spin','breath'])}
   <div class="divider label">GPU resolution</div>${select('quality',['Adaptive','Native','Supersample 1.5×'],s.quality,'GPU resolution')}`,
@@ -1301,21 +1467,28 @@ function panel(){
   ${s.driver===0?'<p>Select a field above to activate fusion.</p>':sliders(['mix',...([12,13,14].includes(s.driver)?[]:['detail'])])}
   <button class="boxed divider" id="explore">Browse 26 fields ${icon('orbit')}</button>`];
  $('params').innerHTML=content[tab];$('params').scrollTop=0;
+ if(tab===0||tab===1){
+  $('params').insertAdjacentHTML('afterbegin','<div class="row"><button id="labWorld" class="boxed">3D worlds</button><select aria-label="Light reflections" id="labOptics">'+lightOptions+'</select></div>');
+  $('labOptics').selectedIndex=labLight;$('labOptics').onchange=e=>{labLight=e.target.selectedIndex;dirty=true};
+  $('labWorld').onclick=()=>{popup('3D worlds · Deep Dive','<div id="tiles"></div>');worldTiles($('tiles'))}
+ }
+ $('params').insertAdjacentHTML('beforeend','<p class="caution">'+caution+'</p>');
  wire($('params'));
  if(tab===0){
   $('increment').onchange=e=>{increment=+e.target.value;panel()};
-  $('findDetail').onclick=exploreDetail;
+  $('chainOpen').onclick=chainPanel;
+   $('findDetail').onclick=exploreDetail;
   $('formula').onchange=e=>{
    const n=scenes.findIndex(row=>row[1]===+e.target.value);
    const p=preset(n);
    if(p.family===1)Object.assign(p,{name:'Mandelbrot',x:-.55,y:0,zoom:1,angle:0});
    if(p.family===2)Object.assign(p,{name:'Burning Ship',x:-.45,y:-.48,zoom:.95,angle:0});
-   const next={...s};
+   const next={...s,chain:0};
    for(const k of ['name','index','family','re','im','x','y','zoom','angle','power','drift','iterations','memory'])next[k]=p[k];
    change(next);
   };
   $('more').onclick=allColors;
- }else if(tab===1){$('all').onclick=allColors;$('finish').onchange=e=>change({...s,finish:+e.target.value})}
+ }else if(tab===1){$('looks').onclick=lookPanel;$('all').onclick=allColors;$('finish').onchange=e=>change({...s,finish:+e.target.value})}
  else if(tab===2)$('mode').onchange=e=>{remember();s.fluid=+e.target.value;e.target.blur();water.u.fill(0);water.v.fill(0);dirty=true};
  else if(tab===3)$('quality').onchange=e=>{remember();s.quality=+e.target.value;resize(false);e.target.blur()};
  else{
@@ -1330,7 +1503,7 @@ function panel(){
  statusUI();
 }
 function statusUI(){
- $('sceneName').textContent=(pilot?profiles[profile][0]+' · ':'')+s.name;$('familyName').textContent=families[s.family][0]+(s.driver?' × '+drivers[s.driver][1]:'');
+ $('sceneName').textContent=(pilot?profiles[profile][0]+' · ':'')+s.name;$('familyName').textContent=s.chain?'Sequence '+s.chain:families[s.family][0]+(s.driver?' × '+drivers[s.driver][1]:'');
  $('scale').textContent=fmt(s.zoom,s.zoom<10?2:0)+'×';
  $('speed').textContent=fmt(s.speed)+'×';
  $('play').innerHTML=icon(running?'pause':'play');$('play').title=running?'Pause (Space)':'Play (Space)';
@@ -1379,26 +1552,10 @@ function surprise(){
  change(mutate(s,locks));
 }
 function undo(){if(historyList.length)change(historyList.pop(),.4,false)}
-function soundMenu(){
- popup('Music',`<p>Open a file or share a browser tab with audio enabled. Only the sound is analyzed. The camera stays still unless you enable camera movement.</p>
- <div class="row"><button id="file" class="boxed">Open file</button><button id="share" class="boxed">Share tab audio</button></div>
- <div id="player"></div><div class="label">Classical · synth arrangements</div>
- ${scores.map(({name,by},i)=>`<button class="boxed pick score" data-score="${i}" aria-pressed="${audio.score===i}">${name}<small>${by}</small></button>`).join('')}
- <button class="boxed" id="stopSound">Stop audio</button><div class="meter" id="levels"></div>
- <div>${sliders(['sensitivity','bass','mid','high'])}</div>`);
- $('player').append(audio.player);
- $('file').onclick=()=>$('pick').click();
- $('share').onclick=async()=>{try{await audio.share();modal.close();running=true;statusUI()}catch(e){$('levels').textContent=e.name==='NotAllowedError'?'Sharing canceled or unavailable.':e.message}};
- $('body').querySelectorAll('[data-score]').forEach(b=>b.onclick=async()=>{
-  await audio.perform(+b.dataset.score);modal.close();running=true;statusUI();toast(scores[audio.score].name);
- });
- $('stopSound').onclick=()=>{audio.stop();modal.close()};
- wire($('body'));audio.onchange();
-}
 audio.onchange=()=>{
  const connected=!!(audio.url||audio.stream||audio.release);
  $('music').setAttribute('aria-pressed',connected);
- if($('stopSound'))$('stopSound').disabled=!connected;
+ $('vSong')?.setAttribute('aria-pressed',connected);if($('stopSound'))$('stopSound').disabled=!connected;
  dirty=true;
 };
 $('pick').onchange=async e=>{
@@ -1410,8 +1567,8 @@ const previews=new Map();
 let previewRenderer;
 $('atlas').onclick=()=>{
  const ids=scenes.map((_,i)=>i).sort((a,b)=>(a+83)%100-(b+83)%100);
- popup('Atlas · 100 scenes','<input type="search" id="filterAtlas" placeholder="Search scene, formula or finish" aria-label="Search Atlas"><div id="tiles"></div>');
- const grid=$('tiles');
+ popup('Atlas · 100 scenes + 5 worlds','<input type="search" id="filterAtlas" placeholder="Search scene, formula or finish" aria-label="Search Atlas"><div id="tiles"></div>');
+ const grid=$('tiles');worldTiles(grid);
  const field=new Water(80,64);
  const c=previewRenderer?.gl.canvas||document.createElement('canvas');
  c.width=260;c.height=212;
@@ -1474,6 +1631,65 @@ function exploreDetail(){
  change({...s,x:clamp(s.x+3*X/z,-8,8),y:clamp(s.y+3*Y/z,-8,8),zoom:Math.min(2000,s.zoom*2.6),iterations:Math.min(420,s.iterations+32)});
 }
 
+// Fixed-point CPU reference. Keep 512 fractional bits, including guard bits for the orbit.
+const Q=1n<<512n, F=Number(Q);
+const fp=v=>BigInt(Math.round(v*F));
+const unit=v=>Number(v)/F;
+function refine(x,y,m,k){
+ let a=fp(x),b=fp(y);
+ for(let j=0;j<9;j++){
+  let u=0n,v=0n,p=0n,q=0n,A,B,C,D;
+  for(let i=0;i<m+k;i++){
+   if(i===m){A=u;B=v;C=p;D=q}
+   const np=2n*(u*p-v*q)/Q+Q,nq=2n*(u*q+v*p)/Q;
+   const nu=(u*u-v*v)/Q+a;v=2n*u*v/Q+b;u=nu;p=np;q=nq;
+   if(u*u+v*v>100n*Q*Q)throw Error('Unstable destination')
+  }
+  const re=u-A,im=v-B,dx=p-C,dy=q-D,n=dx*dx+dy*dy;
+  if(re*re+im*im<10000000000000000000000000000000000000000n)break;
+  a-=(re*dx+im*dy)*Q/n;b-=(im*dx-re*dy)*Q/n
+ }
+ let u=0n,v=0n,lx=1,ly=0;
+ for(let i=0;i<m+k;i++){
+  if(i>=m)[lx,ly]=[2*(unit(u)*lx-unit(v)*ly),2*(unit(u)*ly+unit(v)*lx)];
+  [u,v]=[(u*u-v*v)/Q+a,2n*u*v/Q+b]
+ }
+ return {a,b,period:k,octaves:Math.log2(Math.hypot(lx,ly)),turn:Math.atan2(ly,lx)}
+}
+const routes=[
+ ['Seahorse',-.7482409297559107,.13646638958862622,20,5,14],
+ ['Coral fan',-.10109636384562218,.9562865108091415,9,3,20],
+ ['Lanterns',-.7746613336429681,.1371864073619583,20,5,23],
+ ['Needle',0,1,2,2,13],
+ ['Archipelago',-1.7554656397032982,.02163669075816758,12,2,26],
+ ['Lacework',-.5498239495807415,.5403281797880018,60,3,21]
+].map(([name,x,y,m,k,pal])=>({name,pal,...refine(x,y,m,k)}));
+function reference(a,b){
+ const data=new Float32Array(2048*2),derivatives=[];
+ let x=0n,y=0n,dx=0,dy=0,peak=0;
+ for(let i=0;i<2048;i++){
+  const u=unit(x),v=unit(y);
+  data[i*2]=u;data[i*2+1]=v;
+  peak=Math.max(peak,Math.hypot(dx,dy));
+  derivatives.push([dx,dy,peak]);
+  if(u*u+v*v>256||peak>1e130)break;
+  [dx,dy]=[2*(u*dx-v*dy)+1,2*(u*dy+v*dx)];
+  [x,y]=[(x*x-y*y)/Q+a,2n*x*y/Q+b]
+ }
+ return {data,derivatives}
+}
+// A repelling periodic orbit lets us factor out complete cycles at extreme depth.
+// Each skipped cycle magnifies and rotates the displacement by its complex multiplier.
+function lens(route,depth,ref,locked){
+ const cycles=locked?Math.max(0,Math.floor((depth-220)/route.octaves)):0;
+ const scale=3*2**(cycles*route.octaves-depth);
+ let start=0;
+ const list=ref.derivatives;
+ while(start+2<list.length&&list[start+1][2]*scale<2e-8)start++;
+ const [x,y]=list[start];
+ return {start,x:x*scale,y:y*scale,scale,angle:(cycles*route.turn)%(2*Math.PI),skip:cycles*route.period}
+}
+
 const storageKey='fractal.v1.library';
 let library=[];
 function validate(obj){
@@ -1482,10 +1698,11 @@ function validate(obj){
    obj={...obj,driver:0,fusion:2,mix:.53,detail:1,activity:0,tempo:.65,quality:0,
     spin:obj.spin===.7?0:obj.spin,breath:obj.breath===.035?0:obj.breath};
  }
- obj={finish:0,...obj};
+ obj={chain:0,shade:.48,noiseFx:.009,stepsFx:0,hueFx:0,edgeFx:0,lightFx:0,finish:0,...obj};
  const state={};
  for(const k in preset(0)){
    const v=obj[k];
+   if(k==='chain'&&v!==0&&!/^[1-9]{1,8}$/.test(v))throw Error('Sequence');
    if(k==='name'){
      if(typeof v!=='string'||!v.trim()||v.length>48)throw Error('Invalid name');
    }else{
@@ -1555,11 +1772,13 @@ $('importDNA').onchange=async e=>{
  }catch{modal.close();toast('Invalid file. Choose Fractal DNA version 1 or 2.')}
 };
 function help(){
- popup('Quick guide',`<p><strong>Touch</strong> changes the local orbit. Hover to perturb, circle to twist and click to send a pulse. Right-click reverses the impulse. Drag to pan and scroll to zoom.</p>
- <p><strong>Shape</strong> selects the recurrence. Hold the arrows next to Real and Imaginary to fine-tune it. In <strong>Fusion</strong>, select a field and a way to combine it. Try Gray–Scott with Modulate or Penrose waves with Coupling.</p>
- <p><strong>Life</strong> shapes the motion. Camera spin and breathing start at zero. Reduce evolution depth for a quieter scene. Zen softens light and motion.</p>
- <p><strong>Autopilot</strong> changes scenes at intervals within a named profile. Use the arrow to select the profile. Music shapes the orbit without moving the camera.</p>
- <p><strong>Space</strong> · pause visuals &nbsp; <strong>← / →</strong> · scenes<br><strong>A</strong> · Autopilot &nbsp; <strong>M</strong> · music &nbsp; <strong>Z</strong> · Zen<br><strong>R</strong> · mutate &nbsp; <strong>S</strong> · save DNA<br><strong>Ctrl + Z</strong> · undo &nbsp; <strong>L</strong> · lab<br><strong>F</strong> · full screen &nbsp; <strong>H</strong> · hide controls</p>`);
+ popup('Fractal Atlas · Help',`<p><strong>Start in Atlas.</strong> Pick a 3D world to fly through it, or a flat scene to edit in the Lab. You can also open 3D worlds from Shape or Color.</p>
+ <details open><summary>Deep Dive</summary><p>Pick a destination and press Start. Use + and − to change speed or reverse. Follow boundary keeps the guided zoom on detail. Drag or scroll to explore freely. Overview pulls back and returns. In 3D, drag to orbit or turn on Flight.</p><p>Try Surprise me, then Slow palette fade. Open Light for Liquid metal, Crystal glass or Water reflections. H hides the controls. Press H or Esc to restore them. Esc again returns to Studio.</p><p>Bookmark saves a view. Recall brings it back. Use Routes &amp; share to add stops or copy a view code. In Orbit Lab, drag on the left to reshape Julia on the right.</p></details>
+ <details><summary>Frequencies &amp; music · M</summary><p>Choose a pulse, set a gentle volume and press Play. Crystal singing bowls jumps to a chapter of the matching recording. If prompted, choose your local album file. Under Your own audio &amp; visual response, open any song or share a browser tab with audio enabled. Done closes the panel. Stop disconnects sound.</p></details>
+ <details><summary>Shape, Color &amp; Fusion</summary><p>Explore detail zooms into a chosen shape. Sequence combines operations in order. Color changes the palette and finish. In Fusion, try Gray-Scott with Modulate or Penrose waves with Coupling.</p></details>
+ <details><summary>Touch, Life &amp; Zen</summary><p>Hover to disturb the image, circle to twist, click to pulse or drag to pan. Life controls motion. Zen softens light and movement. Autopilot changes scenes while music keeps playing.</p></details>
+ <details><summary>Keep a view</summary><p>Save a Studio scene in My DNA. Use the camera for a framed picture. Pick a crop, optional caption and resolution. The grid stays out of the picture.</p></details>
+ <p>Space · pause visuals &nbsp; F · fullscreen &nbsp; H · hide<br>Studio only · Z Zen · S save · R surprise · A Autopilot · Ctrl+Z undo</p><p class="caution">${caution}</p>`);
 }
 function layout(){
  const folded=document.body.classList.contains('folded'),clean=document.body.classList.contains('clean');
@@ -1597,7 +1816,7 @@ const actions={
  hide,reveal:hide,zen:zenMode,auto:toggleAuto,prev:()=>advance(-1),next:()=>advance(1),music:soundMenu,
  play:()=>{running=!running;statusUI();dirty=true},
  reset:()=>change(preset(s.index)),dismiss:()=>modal.close(),
- shot:()=>canvas.toBlob(blob=>{if(blob)download(URL.createObjectURL(blob),'Fractal-'+Date.now()+'.png')}),
+ shot:()=>photoPanel(canvas),
  plus:()=>magnify(1.35),minus:()=>magnify(1/1.35),
  home:()=>{remember();const p=preset(s.index);Object.assign(s,{x:p.x,y:p.y,zoom:p.zoom,angle:p.angle});dirty=true;panel()},
  timing:chooseProfile,
@@ -1619,7 +1838,7 @@ modal.onclick=e=>{
  if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close();
 };
 document.onkeydown=e=>{
- if(modal.open||e.altKey||e.metaKey||e.target.matches('select,input,summary,audio'))return;
+ if(voyaging||modal.open||e.altKey||e.metaKey||e.target.matches('select,input,summary,audio'))return;
  if(e.ctrlKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}return}
  if(e.key===' '&&e.target.matches('button'))return;
  const map={' ':'play',a:'auto',r:'mix',m:'music',s:'save',l:'closePanel',z:'zen',h:'hide',f:'full',arrowright:'next',arrowleft:'prev','?':'help','+':'plus','-':'minus'};
@@ -1696,6 +1915,7 @@ canvas.onwebglcontextrestored=()=>{renderer=new Renderer(canvas);fade=1;dirty=tr
 window.onresize=()=>resize();
 let due=0,before=0,statsAt=0,frames=0,acc=0,slow=0,fast=0;
 function tick(now){
+ if(voyaging){before=now;requestAnimationFrame(tick);return}
  // Target 60 fps on high refresh displays, including 144 and 165 Hz.
  if(now+.5<due){requestAnimationFrame(tick);return}
  due=Math.max(due+1000/60,now);
@@ -1736,6 +1956,593 @@ try{
  if(innerWidth<800)document.body.classList.add('folded');
  panel();resize();renderer=new Renderer(canvas);requestAnimationFrame(tick);
 }catch(err){popup('Unable to start','<p id="reason"></p>');$('reason').textContent=err.message}
+
+function orbitPanel(open){
+ popup('Orbit Lab','<p>Drag on Mandelbrot (left) to reshape Julia (right). The gold line traces the orbit.</p><div id="labPair"><canvas id="mbLab" width="300" height="300"></canvas><canvas id="jlLab" width="300" height="300"></canvas></div><p id="orbitValue"></p><label>Orbit length <input id="traceSteps" type="range" min="1" max="100" value="24"></label><button class="boxed" id="takePoint">Explore this point</button>');
+ const mb=$('mbLab'),jl=$('jlLab'),ctx=mb.getContext('2d');
+ let x=-.76,y=.12;
+ function paint(canvas,julia){
+  const g=canvas.getContext('2d'),img=g.createImageData(300,300);
+  for(let i=0;i<90000;i++){
+   const u=(i%300-150)*.011-(julia?0:.55),v=(150-Math.floor(i/300))*.011;
+   let a=julia?u:0,b=julia?v:0,k=0;
+   while(k<88&&a*a+b*b<4){
+    const next=a*a-b*b+(julia?x:u);b=2*a*b+(julia?y:v);a=next;k++
+   }
+   const r=k===88?0:Math.sqrt(k/88);
+   img.data[4*i]=5+240*r;img.data[4*i+1]=12+215*Math.sin(r*3);img.data[4*i+2]=26+180*Math.sin(r*3.1)**2;img.data[4*i+3]=255
+  }
+  g.putImageData(img,0,0);return img
+ }
+ const base=paint(mb,false);
+ function update(){
+  paint(jl,true);ctx.putImageData(base,0,0);
+  ctx.lineWidth=1.6;ctx.strokeStyle='#ffc578';ctx.beginPath();ctx.moveTo(200,150);
+  let a=0,b=0;
+  for(let i=0;i<+$('traceSteps').value&&a*a+b*b<4;i++){
+   [a,b]=[a*a-b*b+x,2*a*b+y];ctx.lineTo(200+a/.011,150-b/.011)
+  }
+  ctx.stroke();ctx.beginPath();ctx.arc(200+x/.011,150-y/.011,5,0,Math.PI*2);ctx.strokeStyle='white';ctx.stroke();
+  $('orbitValue').textContent='Julia · '+x.toFixed(5)+(y<0?' − ':' + ')+Math.abs(y).toFixed(5)+'i'
+ }
+ function point(e){const r=mb.getBoundingClientRect();x=3.3*clamp((e.clientX-r.left)/r.width,0,1)-2.2;y=1.65-3.3*clamp((e.clientY-r.top)/r.height,0,1);update()}
+ mb.onpointerdown=e=>{mb.setPointerCapture(e.pointerId);point(e)};
+ mb.onpointermove=e=>{if(mb.hasPointerCapture(e.pointerId))point(e)};
+ $('traceSteps').oninput=update;$('takePoint').onclick=()=>open(x,y);update()
+}
+const voyageShader=`#version 300 es
+precision highp float;
+precision highp int;
+uniform highp sampler2D orbitTex;
+in vec2 uv;
+uniform vec2 size,seed,shift;
+uniform float angle,scale,offset,hue,beat,grain,shade,fog,twist,travel,zoom3;
+uniform int first,count,budget,style,solid,material;
+uniform vec3 pal[9];
+out vec4 color;
+${lightShader}
+mat2 turn(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+vec2 cm(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.y*b.x+a.x*b.y);}
+vec3 dye(float t){
+ float f=fract(t)*9.;int i=int(f);
+ return mix(pal[i],pal[(i+1)%9],smoothstep(0.,1.,fract(f)));
+}
+vec2 getZ(int j){return texelFetch(orbitTex,ivec2(j%1024,j/1024),0).xy;}
+vec3 plane(vec2 p){
+ vec2 w=turn(angle)*p;
+ vec2 dc=w*scale,d=cm(seed,w),z=vec2(0.);
+ float trap=2.,n=float(first)+offset;
+ int j=first;
+ bool escaped=false;
+ for(int i=0;i<1600;i++){
+  if(i>=budget)break;
+  vec2 a=getZ(j);
+  d=cm(d,2.*a+d)+dc;j++;
+  z=getZ(j)+d;
+  float rr=dot(z,z);n++;
+  trap=min(trap,abs(rr-.65));
+  if(rr>128.){n+=1.-log2(log2(rr)*.5);escaped=true;break;}
+  if(rr<dot(d,d)||j>=count-1){j=0;d=z;}
+ }
+ if(!escaped)return vec3(.005,.009,.023);
+ float t=n*.036+hue+beat*.025;
+ if(style==3)t+=.055*log(max(.00001,trap));
+ vec3 c=dye(t);
+ float f=fract(n*.5),ridge=sin(f*3.14159);
+ if(style==1)c*=.27+.73*smoothstep(.0,.11,min(f,1.-f));
+ if(style==2)c*=.12+1.7*pow(max(0.,ridge),12.);
+ if(style==4)c=mix(c,vec3(1.),.78*pow(max(0.,ridge),7.));
+ return c;
+}
+float surface(vec3 p){
+ float d=length(p)-1.;
+ if(solid==1){
+  vec3 q=abs(p)-1.;d=min(max(q.x,max(q.y,q.z)),0.)+length(max(q,0.));
+  float s=1.;
+  for(int i=0;i<6;i++){
+   p.xy=turn(twist*.21)*p.xy;
+   vec3 r=abs(1.-3.*abs(mod(p*s,2.)-1.));s*=3.;
+   d=max(d,(min(max(r.x,r.y),min(max(r.x,r.z),max(r.y,r.z)))-1.)/s);
+  }
+  return d;
+ }
+ if(solid==4){
+  float f=1.;
+  for(int i=0;i<9;i++){
+   p.xy=turn(twist*.24)*p.xy;
+   if(p.x+p.y<0.)p.xy=-p.yx;
+   if(p.x+p.z<0.)p.xz=-p.zx;
+   if(p.y+p.z<0.)p.yz=-p.zy;
+   p=2.*p-vec3(1.);f*=.5;
+  }
+  return (length(p)-1.)*f;
+ }
+ if(solid==2||solid==5){
+  vec3 z=p;float r=0.,dr=1.;
+  for(int i=0;i<10;i++){
+   r=max(length(z),.000001);if(r>2.)break;
+   float k=(solid==5?3.:8.)+twist;
+   float a=acos(clamp(z.z/r,-1.,1.))*k,b=atan(z.y,z.x)*k;
+   dr=pow(r,k-1.)*k*dr+1.;
+   z=pow(r,k)*vec3(sin(a)*cos(b),sin(a)*sin(b),cos(a))+(solid==5?vec3(-.28,.61,.18):p);
+  }
+  return .5*log(r)*r/dr;
+ }
+ vec3 z=p;float dr=1.;
+ for(int i=0;i<12;i++){
+  z.xy=turn(.09*twist)*z.xy;
+  z=clamp(z,-1.,1.)*2.-z;
+  float s=2.05/clamp(dot(z,z),.25,1.);
+  z=z*s+p;dr=dr*s+1.;
+ }
+ return length(z)/dr;
+}
+vec3 world(vec2 p){
+ vec3 eye=vec3(0.,0.,(solid==3?8.:3.2)-travel);
+ vec3 ray=normalize(vec3(p/zoom3,-1.25));
+ eye.yz=turn(shift.y)*eye.yz;eye.xz=turn(shift.x)*eye.xz;
+ ray.yz=turn(shift.y)*ray.yz;ray.xz=turn(shift.x)*ray.xz;
+ float t=0.,steps=0.;
+ vec3 q;float eps=.001;
+ for(int i=0;i<115;i++){
+  q=eye+t*ray;float d=surface(q);steps=float(i);
+  eps=max(.00002,t/(size.y*zoom3)*.6);
+  if(d<eps||t>22.)break;t+=d*.78;
+ }
+ vec3 sky=vec3(.011,.022,.048)+.065*max(0.,ray.y);
+ if(t>22.||steps>113.)return sky;
+ vec2 e=vec2(eps,0.);
+ vec3 normal=normalize(vec3(surface(q+e.xyy)-surface(q-e.xyy),surface(q+e.yxy)-surface(q-e.yxy),surface(q+e.yyx)-surface(q-e.yyx)));
+ vec3 sun=normalize(vec3(-.6,.9,.55));
+ float sunlit=max(0.,dot(normal,sun)),rim=pow(1.-abs(dot(normal,ray)),2.);
+ vec3 c=dye(.32+hue+.12*length(q)+beat*.04);
+ if(material==0)c=c*(.2+sunlit)+.12*rim;
+ if(material==1)c=c*(.22+sunlit)+.9*pow(max(0.,dot(reflect(ray,normal),sun)),18.)+.48*rim;
+ if(material==2)c=c*(.08+rim*2.)+.08*sunlit;
+ if(material==3)c=vec3(.91,.55,.33)*(.21+sunlit*.8);
+ c=shine(c,p+.5,normal,ray);return mix(c*exp(-.012*steps),sky,1.-exp(-fog*t*.28));
+}
+void main(){
+ vec2 p=(uv-.5)*size/size.y;
+ vec3 c=solid==0?plane(p):world(p);
+ c*=1.-shade*smoothstep(.24,1.,length(p));
+ c+=grain*(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5)*.18;
+ color=vec4(solid==0?relief(c,uv):c,1.);
+}`;
+let worldTiles,voyaging=false;
+function setupVoyage(){
+const shell=document.createElement('div');
+shell.id='voyage';shell.hidden=true;
+shell.innerHTML=`<canvas id="deep"></canvas>
+<div id="vTop"><button id="leave">← Studio</button><button id="vMenu">Controls</button><button id="vFull">⛶</button><button id="vHide">Hide</button></div>
+<div id="vBrand">Fractal Atlas <b>Deep Dive</b></div><div id="vRead"></div>
+<div id="vPanel">
+<button id="vRandom">⤨ Surprise me</button><div><button id="labPairOpen">Orbit Lab</button><button id="tripOpen">Routes & share</button></div>
+<label>Destination<select id="route">${routes.map(r=>'<option>'+r.name+'</option>').join('')}<option>Menger · 3D</option><option>Power bulb · 3D</option><option>Box reef · 3D</option><option>Crystal · 3D</option><option>Coral · 3D</option></select></label>
+<label>Light<select id="vLight">${lightOptions}</select></label><label class="fadeRow"><input type="checkbox" id="vCycle"> Slow palette fade</label><div id="vPlane">
+<label>Surface<select id="vLook"><option>Silk</option><option>Terraces</option><option>Filaments</option><option>Rings</option><option>Silver</option></select></label>
+<label>Detail<select id="vDetail"><option>Fast</option><option selected>Balanced</option><option>Fine</option></select></label>
+<button id="vPilot">Follow boundary</button> <button id="vWhere">Overview</button>
+<p>Wheel or pinch to explore. Drag to pan. Hold to zoom, right-click to back out. Double-click to center. Follow returns to the route.</p>
+</div>
+<div id="vWorld" hidden>
+<label>Material<select id="vMat"><option>Stone</option><option>Alloy</option><option>Plasma</option><option>Clay</option></select></label>
+<label>Shape<input id="vTwist" type="range" min="-1" max="1" step=".01" value="0"></label>
+<label>Fog<input id="vFog" type="range" min="0" max="1" step=".01" value=".1"></label>
+<button id="vFly">Flight</button>
+<p>Drag to orbit. Use the wheel for optical zoom. Flight moves along the viewing axis. Reverse to return.</p>
+</div>
+<label>Palette<select id="vPal">${palettes.map(([n])=>'<option>'+n+'</option>').join('')}</select></label>
+<label>Vignette<input id="vShade" type="range" min="0" max="1" step=".01" value=".34"></label>
+<label>Grain<input id="vGrain" type="range" min="0" max="1" step=".01" value="0"></label>
+<button id="vSave">Bookmark</button> <button id="vLoad">Recall</button>
+<button id="vPhoto">Photo</button> <button id="vSong">Frequencies</button>
+<p class="caution">${caution}</p><div id="vMarks" hidden></div>
+</div>
+<div id="vDock"><button id="vOut" title="Slower or reverse (S)">−</button><button id="vRun">Start</button><button id="vIn" title="Faster (W)">+</button><button id="vTour">Tour</button><button id="vReset">Reset</button></div>
+<button id="vReveal">Show controls · H</button>`;
+document.body.append(shell);
+const cv=$('deep'),route=$('route'),pal=$('vPal'),read=$('vRead');
+let gl,prog,tex,ref,depth=0,home=routes[0],cx,cy,locked=true,rate=0,prevRate=.35,tour=false,phase=0,rot=0,overview=null;
+let solid=0,yaw=.51,pitch=.32,travel=0,zoom3=1,fly=false,last=0,needs=true,held=0,frameId=0;
+function init(){
+ gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,alpha:false,antialias:false});
+ if(!gl)throw Error('WebGL 2 unavailable');
+ prog=gl.createProgram();
+ for(const [kind,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,voyageShader]]){
+  const sh=gl.createShader(kind);gl.shaderSource(sh,src);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+  gl.attachShader(prog,sh)
+ }
+ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+ gl.useProgram(prog);tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(const t of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,t,gl.NEAREST)
+}
+const loc=k=>gl.getUniformLocation(prog,k);
+function anchor(){
+ ref=reference(cx,cy);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,1024,2,0,gl.RG,gl.FLOAT,ref.data);
+ needs=true
+}
+function draw(thumb=false){
+ const size=solid?550000:1250000,ratio=Math.min(devicePixelRatio,Math.sqrt(size/(innerWidth*innerHeight)));
+ const w=thumb?260:Math.round(innerWidth*ratio),h=thumb?212:Math.round(innerHeight*ratio);
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ gl.viewport(0,0,w,h);
+ const l=lens(home,depth,ref,locked);
+ gl.uniform2f(loc('size'),w,h);gl.uniform2f(loc('seed'),l.x,l.y);
+ gl.uniform2f(loc('shift'),yaw,pitch);
+ gl.uniform3fv(loc('pal[0]'),colorRamp());gl.uniform1i(loc('optics'),$('vLight').selectedIndex);gl.uniform1f(loc('lightTime'),waterTime);
+ const sound=audio.sample(s.sensitivity);
+ for(const [k,v] of Object.entries({first:l.start,count:ref.derivatives.length,budget:[190,520,1600][$('vDetail').selectedIndex],style:$('vLook').selectedIndex,solid,material:$('vMat').selectedIndex}))gl.uniform1i(loc(k),v);
+ for(const [k,v] of Object.entries({angle:rot+l.angle,scale:l.scale,offset:l.skip%250,hue:phase,beat:sound[0]+sound[1]*.5+sound[2]*.25,shade:$('vShade').value,grain:$('vGrain').value,twist:$('vTwist').value,fog:$('vFog').value,travel,zoom3}))gl.uniform1f(loc(k),+v);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ const e=depth*Math.LOG10E*Math.LN2;
+ read.textContent=solid?route.value+' · '+(fly?'Flight':'Orbit')+' · '+zoom3.toFixed(1)+'×':home.name+'  ·  '+(e<6?(2**depth).toLocaleString('en-US',{maximumFractionDigits:2}):'10^'+e.toFixed(2))+'×  ·  '+(overview?'Overview':locked?'Guided':'Free'+(depth>=332.19?' · limit':''));
+ needs=false
+}
+function controls(){
+ $('vRun').textContent=rate?'Ⅱ '+(rate>0?'+':'')+rate+'×':'▶ Start';
+ $('vPilot').setAttribute('aria-pressed',locked);
+ $('vTour').setAttribute('aria-pressed',tour);
+ $('vFly').setAttribute('aria-pressed',fly);
+ $('vPlane').hidden=!!solid;$('vWorld').hidden=!solid;needs=true
+}
+function speed(v){
+ playingTrip=false;
+ if(rate)prevRate=rate;
+ rate=v;overview=null;controls()
+}
+function reset(){
+ playingTrip=false;
+ solid=Math.max(0,route.selectedIndex-routes.length+1);
+ home=routes[solid?0:route.selectedIndex];cx=home.a;cy=home.b;locked=true;
+ depth=0;rot=phase=travel=0;zoom3=1;pitch=.32;yaw=.51;fly=tour=false;
+ prevRate=.35;speed(0);anchor()
+}
+function frame(now){
+ if(!voyaging)return;
+ const dt=Math.min(.09,(now-last)/1000);last=now;
+ if(!modal.open){
+ advanceTrip(dt);
+ if($('vCycle').checked){fadeClock+=dt;if(fadeClock>=24){fadeClock-=24;pal.selectedIndex=(pal.selectedIndex+1)%pal.options.length}needs=true}
+ if($('vLight').selectedIndex===3){waterTime+=dt*.52;needs=true}
+ if(overview){
+  overview.t+=dt;depth=overview.d*(1+Math.cos(Math.min(1,overview.t/6)*Math.PI*2))*.5;
+  if(overview.t>=6){depth=overview.d;rate=overview.r;overview=null;controls()}
+  needs=true
+ }else if(rate||held){
+  const v=held||rate;
+  if(!solid){
+   depth=Math.max(0,depth+dt*v);
+   if(!locked&&depth>=332.19280949){depth=332.19280949;speed(0)}
+   if(depth===0&&v<0)speed(0)
+  }else if(fly){
+   const max=[0,1.98,1.84,3.2,1.7,1.6][solid];
+   travel=clamp(travel+v*dt*.45,0,max);
+   if(travel===max||travel===0)speed(0)
+  }else yaw+=v*dt*.31;
+  needs=true
+ }
+ if(tour){phase=(phase+dt*.022)%1;needs=true}
+ if(needs||audio.url||audio.stream||audio.release)draw()
+ }
+ frameId=requestAnimationFrame(frame)
+}
+const thumbs=[];
+worldTiles=grid=>{
+ const prev=ref?rememberSpot():null,oldRate=rate,oldTour=tour,oldFly=fly;
+ if(!prog)init();
+ for(let i=6;i<route.options.length;i++){
+  if(!thumbs[i]){
+   route.selectedIndex=i;route.onchange();draw(true);
+   thumbs[i]=cv.toDataURL('image/jpeg',.92)
+  }
+  const b=document.createElement('button');
+  b.innerHTML='<img alt="" src="'+thumbs[i]+'"><strong>'+route.options[i].text+'</strong><small>Deep Dive · Orbit & flight</small>';
+  b.onclick=()=>{modal.close();$('dive').click();route.selectedIndex=i;route.onchange();$('vPanel').hidden=false};
+  grid.append(b)
+ }
+ if(prev){visit(prev);rate=oldRate;tour=oldTour;fly=oldFly;controls()}
+ else{route.selectedIndex=0;ref=null}
+};
+let fadeClock=0,waterTime=0;
+pal.onchange=()=>{fadeClock=0;needs=true};
+$('vRandom').onclick=()=>{
+ const choose=el=>el.selectedIndex=Math.floor(Math.random()*el.options.length);
+ choose(route);route.onchange();choose(pal);choose($('vLook'));choose($('vMat'));choose($('vLight'));
+ $('vTwist').value=Math.random()*2-1;
+ if(!solid)depth=8+Math.random()*52;
+ fadeClock=0;needs=true
+};
+$('vCycle').onchange=()=>{fadeClock=0;needs=true};
+function colorRamp(){
+ let i=pal.selectedIndex,a=renderer.palettes[i],b=renderer.palettes[(i+1)%pal.options.length];
+ if(!$('vCycle').checked)return a;
+ let t=fadeClock/24;t=t*t*(3-2*t);
+ return a.map((x,j)=>x+(b[j]-x)*t)
+}
+
+const key='atlas.deep.04',props=['vLook','vDetail','vMat','vTwist','vFog','vPal','vShade','vGrain'];
+let playingTrip=false,tripIndex=0,tripTime=0,trip=[],seconds=12;
+function validView(m){
+ return m&&Number.isInteger(m.index)&&route.options[m.index]&&[m.x,m.y].every(v=>typeof v==='string'&&/^-?\d{1,156}$/.test(v)&&Math.abs(unit(BigInt(v)))<100)&&
+ [m.depth,m.rot,m.yaw,m.pitch,m.travel,m.zoom3,m.phase].every(v=>Number.isFinite(v)&&Math.abs(v)<1e7)&&m.depth>=0&&m.depth<=(m.locked?1e7:332.193)&&m.zoom3>=.5&&m.zoom3<=55&&typeof m.locked==='boolean'&&Array.isArray(m.values)&&m.values.length===props.length&&m.values.every((v,i)=>typeof v==='string'&&($(props[i]).options?[...$(props[i]).options].some(o=>o.value===v):Number.isFinite(+v)))
+}
+try{const a=JSON.parse(localStorage.getItem('atlas.route04'));if(Array.isArray(a)&&a.length<=40&&a.every(validView))trip=a}catch{}
+function visit(m){
+ route.selectedIndex=m.index;reset();$('vLight').selectedIndex=[1,2,3].includes(m.light)?m.light:0;cx=BigInt(m.x);cy=BigInt(m.y);
+ ({depth,rot,yaw,pitch,travel,zoom3,phase,locked}=m);
+ props.forEach((id,j)=>$(id).value=m.values[j]);anchor();controls()
+}
+function stepTrip(i){
+ tripIndex=i;tripTime=0;visit(trip[i]);speed(.25);playingTrip=true
+}
+function advanceTrip(dt){
+ if(playingTrip&&(tripTime+=dt)>=seconds)stepTrip((tripIndex+1)%trip.length)
+}
+$('tripOpen').onclick=()=>{
+ popup('Routes & share','<p>Add the current view, close this panel and explore another view. Playback loops through your stops with a slow drift. Pause to end.</p><button class="boxed" id="addStop">Add view</button> <button class="boxed" id="runTrip">Play route</button> <label>Seconds per stop <input type="number" min="2" max="180" id="dwell" value="'+seconds+'"></label><div id="tripRows"></div><p>Share a view or route with another Fractal Atlas user. Paste a code below to load it.</p><button class="boxed" id="copyView">Copy view</button> <button class="boxed" id="copyTrip">Copy route</button> <button class="boxed" id="loadCode">Load code</button><textarea class="tripCode" id="codeBox" aria-label="View or route code"></textarea><p id="codeMsg"></p>');
+ function show(){
+  $('tripRows').replaceChildren();$('addStop').disabled=trip.length>=40;
+  $('runTrip').disabled=$('copyTrip').disabled=!trip.length;
+  trip.forEach((m,i)=>{
+   const row=document.createElement('div');
+   function btn(text,fn){let b=document.createElement('button');b.className='boxed';b.textContent=text;b.onclick=fn;row.append(b)}
+   btn((i+1)+' · '+route.options[m.index].text,()=>{visit(m);modal.close()});
+   if(i)btn('↑',()=>{[trip[i],trip[i-1]]=[trip[i-1],trip[i]];saveTrip()});
+   btn('Remove',()=>{trip.splice(i,1);saveTrip()});$('tripRows').append(row)
+  })
+ }
+ function saveTrip(){playingTrip=false;try{localStorage.setItem('atlas.route04',JSON.stringify(trip))}catch{$('codeMsg').textContent='Session only'}show()}
+ $('addStop').onclick=()=>{trip.push(rememberSpot());saveTrip()};
+ $('runTrip').onclick=()=>{seconds=clamp(+$('dwell').value||12,2,180);stepTrip(0);modal.close()};
+ async function copy(v){
+  const box=$('codeBox');box.value=JSON.stringify(v);box.select();
+  try{await navigator.clipboard.writeText(box.value);$('codeMsg').textContent='Copied'}catch{$('codeMsg').textContent='Use Ctrl+C to copy the selection.'}
+ }
+ $('copyTrip').onclick=()=>copy(trip);$('copyView').onclick=()=>copy(rememberSpot());
+ $('loadCode').onclick=()=>{try{
+  const a=JSON.parse($('codeBox').value);
+  if(validView(a)){visit(a);modal.close();return}
+  if(!Array.isArray(a)||!a.length||trip.length+a.length>40||!a.every(validView))throw Error();
+  trip.push(...a);saveTrip();$('codeMsg').textContent='Added to route'
+ }catch{$('codeMsg').textContent='Invalid code or more than 40 stops.'}};
+ show()
+};
+$('labPairOpen').onclick=()=>orbitPanel((x,y)=>{route.selectedIndex=0;reset();cx=fp(x);cy=fp(y);locked=false;anchor();controls();modal.close()});
+
+function leave(){
+ voyaging=false;cancelAnimationFrame(frameId);shell.hidden=true;dirty=true;held=0;points.clear()
+}
+$('dive').onclick=()=>{
+ try{
+ if(!prog)init();
+ shell.classList.remove('hiddenUI');shell.hidden=false;voyaging=true;last=performance.now();
+ if(!ref){reset();pal.selectedIndex=home.pal;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)speed(.35)}
+ needs=true;frameId=requestAnimationFrame(frame)
+ }catch(err){leave();prog=null;popup('Deep Dive','<p id="vError"></p>');$('vError').textContent=err.message}
+};
+$('leave').onclick=leave;
+$('vMenu').onclick=()=>{$('vPanel').hidden=!$('vPanel').hidden};
+$('vFull').onclick=full;
+$('vHide').onclick=$('vReveal').onclick=()=>shell.classList.toggle('hiddenUI');
+$('vSong').onclick=soundMenu;
+$('vReset').onclick=reset;
+route.onchange=()=>{playingTrip=false;reset();pal.selectedIndex=solid?[0,13,23,20,5,9][solid]:home.pal};
+shell.oninput=()=>needs=true;
+$('vPilot').onclick=()=>{
+ if(locked&&depth>332){speed(0);read.textContent='Reverse to 10^100 before detaching';return}
+ locked=!locked;cx=home.a;cy=home.b;anchor();controls()
+};
+$('vWhere').onclick=()=>{
+ if(overview){depth=overview.d;speed(overview.r);return}
+ overview={d:depth,r:rate,t:0};rate=0;controls()
+};
+$('vFly').onclick=()=>{fly=!fly;speed(fly?.35:0)};
+$('vTour').onclick=()=>{tour=!tour;fly=false;if(tour&&!locked)$('vPilot').click();speed(tour?.25:0)};
+$('vRun').onclick=()=>{tour=false;speed(rate?0:prevRate)};
+const rates=[-8,-4,-2,-1,-.5,-.35,-.25,-.1,0,.1,.25,.35,.5,1,2,4,8];
+for(const [id,dir] of [['vOut',-1],['vIn',1]])$(id).onclick=()=>{
+ tour=false;speed(rates[clamp(rates.indexOf(rate)+dir,0,rates.length-1)])
+};
+
+function pan(x,y){
+ if(solid){yaw+=x*3;pitch=clamp(pitch+y*3,-1.55,1.55);needs=true;return}
+ if(depth>332.19280949){read.textContent='Reverse to 10^100 to pan';return}
+ const k=3*2**(-depth),a=Math.cos(rot),b=Math.sin(rot);
+ cx+=fp((x*a-y*b)*k);cy+=fp((y*a+x*b)*k);
+ locked=false;anchor();controls()
+}
+function zoom(d,x,y){
+ tour=false;speed(0);
+ if(solid){zoom3=clamp(zoom3*2**d,.5,55);return}
+ const next=clamp(depth+d,0,locked?Infinity:332.19280949);
+ if(next<=332.19280949&&depth<=332.19280949){
+  const k=(1-2**(depth-next))/innerHeight;
+  pan((x-innerWidth/2)*k,(innerHeight/2-y)*k)
+ }
+ depth=next;needs=true
+}
+cv.onwheel=e=>{e.preventDefault();zoom(clamp(-e.deltaY*.003,-1,1),e.clientX,e.clientY)};
+cv.oncontextmenu=e=>e.preventDefault();
+const points=new Map();
+let downAt,dragged,timer;
+cv.onpointerdown=e=>{
+ cv.setPointerCapture(e.pointerId);
+ points.set(e.pointerId,[e.clientX,e.clientY]);downAt=performance.now();dragged=false;
+ tour=false;speed(0);clearTimeout(timer);held=0;
+ if(points.size===1)timer=setTimeout(()=>{if(!dragged)held=e.button===2?-1:1},280)
+};
+cv.onpointermove=e=>{
+ const p=points.get(e.pointerId);if(!p)return;
+ const dx=e.clientX-p[0],dy=e.clientY-p[1];
+ if(!dx&&!dy)return;
+ dragged=true;clearTimeout(timer);held=0;
+ if(points.size===2){
+  const o=[...points.values()].find(v=>v!==p);
+  const x=p[0]-o[0],y=p[1]-o[1];
+  zoom(Math.log2(Math.max(1,Math.hypot(x+dx,y+dy))/Math.max(1,Math.hypot(x,y))),o[0]+x/2,o[1]+y/2);
+  rot+=Math.atan2(y+dy,x+dx)-Math.atan2(y,x)
+ }else if(e.buttons===2&&!solid){rot+=dx*.006;needs=true}
+ else pan(-dx/innerHeight,dy/innerHeight);
+ points.set(e.pointerId,[e.clientX,e.clientY])
+};
+cv.onpointerup=cv.onpointercancel=e=>{
+ clearTimeout(timer);held=0;points.delete(e.pointerId);
+ if(e.type==='pointerup'&&!dragged&&performance.now()-downAt<280&&e.button===2)zoom(-1,e.clientX,e.clientY)
+};
+cv.ondblclick=e=>{if(!solid)pan((e.clientX-innerWidth/2)/innerHeight,(innerHeight/2-e.clientY)/innerHeight)};
+window.addEventListener('resize',()=>needs=true);
+window.addEventListener('keydown',e=>{
+ if(voyaging&&!modal.open&&e.key==='Escape'&&shell.classList.contains('hiddenUI')){e.preventDefault();shell.classList.remove('hiddenUI');return}
+ if(!voyaging||modal.open||e.target.matches('input,select')||e.ctrlKey||e.altKey)return;
+ const key=e.key.toLowerCase(),id={w:'vIn',s:'vOut',' ':'vRun',r:'vReset',f:'vFull',h:'vHide',v:'vWhere',m:'vSong',p:'vPhoto',b:'vSave',escape:'leave',t:'vTour'}[key];
+ if(!id)return;e.preventDefault();if(!e.repeat&&!(solid&&key==='v'))$(id).click()
+});
+
+let marks=[];
+try{marks=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+function rememberSpot(){
+ return {light:$('vLight').selectedIndex,index:route.selectedIndex,x:String(cx),y:String(cy),depth:overview?.d??depth,rot,yaw,pitch,travel,zoom3,phase,locked,values:props.map(id=>$(id).value)}
+}
+function persistMarks(){
+ try{localStorage.setItem(key,JSON.stringify(marks))}catch{read.textContent='Saved for this session only'}
+}
+$('vSave').onclick=()=>{marks.unshift(rememberSpot());persistMarks();$('vLoad').click();$('vMarks').hidden=false};
+$('vLoad').onclick=()=>{
+ const box=$('vMarks');box.hidden=!box.hidden;box.replaceChildren();
+ if(!marks.length)box.textContent='No saved views yet';
+ marks.forEach((m,i)=>{
+  const b=document.createElement('button'),remove=document.createElement('button');
+  b.textContent=route.options[m.index].text+(m.index<6?' · 10^'+(m.depth*Math.LOG10E*Math.LN2).toFixed(2):'');
+  b.onclick=()=>{
+   route.selectedIndex=m.index;reset();$('vLight').selectedIndex=[1,2,3].includes(m.light)?m.light:0;cx=BigInt(m.x);cy=BigInt(m.y);
+   ({depth,rot,yaw,pitch,travel,zoom3,phase,locked}=m);
+   props.forEach((id,j)=>$(id).value=m.values[j]);anchor();controls();box.hidden=true
+  };
+  remove.textContent='×';remove.onclick=()=>{if(remove.textContent==='×'){remove.textContent='Delete?';return}marks.splice(i,1);persistMarks();box.hidden=true;$('vLoad').click()};
+  box.append(b,remove,document.createElement('br'))
+ })
+};
+$('vPhoto').onclick=()=>photoPanel(cv);
+}
+function photoPanel(source){
+ popup('Photo studio',`<canvas id="printFrame" style="max-width:100%;max-height:32vh;margin:auto"></canvas>
+ <div class="row">${select('crop',['Screen','16:9','3:2','1:1','4:5','9:16'],0,'Frame')}${select('printSize',['Original','4K','8K'],0,'Long edge')}</div>
+ <label><input type="checkbox" id="thirds" checked> Thirds grid · preview only</label>
+ <input id="captionText" maxlength="64" placeholder="Optional caption">
+ <small>Center crop of the current frame. 4K and 8K redraw the scene in tiles. Close to cancel.</small><button class="primary" id="saveShot">Export PNG</button>`);
+ function paint(preview){
+  const dest=preview?$('printFrame'):document.createElement('canvas');
+  const a=source.width/source.height,r=[a,16/9,1.5,1,.8,9/16][$('crop').selectedIndex];
+  const w=Math.min(source.width,source.height*r),h=w/r;
+  const long=preview?560:[Math.max(w,h),3840,7680][$('printSize').selectedIndex];
+  const W=dest.width=Math.round(long*Math.min(1,r)),H=dest.height=Math.round(long*Math.min(1,1/r));
+  const c=dest.getContext('2d');c.imageSmoothingQuality='high';
+  c.drawImage(source,(source.width-w)/2,(source.height-h)/2,w,h,0,0,W,H);
+  if(preview&&$('thirds').checked){c.strokeStyle='#ffffffaa';for(let i=1;i<3;i++){c.beginPath();c.moveTo(W*i/3,0);c.lineTo(W*i/3,H);c.moveTo(0,H*i/3);c.lineTo(W,H*i/3);c.stroke()}}
+  if(preview||!$('printSize').selectedIndex)caption(c,W,H,long);
+  return dest
+ }
+ function caption(c,W,H,long){
+  c.font='600 '+long*.031+'px Segoe UI';c.fillStyle='white';c.shadowColor='black';c.shadowBlur=long*.01;c.fillText($('captionText').value,.04*W,H-.05*long,.92*W);
+ }
+ for(const id of ['crop','thirds','captionText'])$(id).oninput=()=>paint(true);
+ paint(true);$('saveShot').onclick=async()=>{
+  const btn=$('saveShot');btn.disabled=true;
+  try{
+   const out=paint(false);
+   if($('printSize').selectedIndex){
+    if(!await renderPrint(source,out))return;
+    caption(out.getContext('2d'),out.width,out.height,Math.max(out.width,out.height))
+   }
+   out.toBlob(blob=>{if(blob)download(URL.createObjectURL(blob),'Atlas-'+Date.now()+'.png')});
+   btn.textContent='Export PNG'
+  }catch(err){btn.textContent=err.message}
+  finally{btn.disabled=false}
+ };
+}
+setupVoyage();
+
+function chainPanel(){
+ const steps=['Square','Cube','Ship','Celtic','Tricorn','Buffalo','Heart','Phoenix','Fourth power'];
+ let list=String(s.chain||3114).split('').map(Number);
+ function build(){
+  popup('Orbit sequence',`<p>Each iteration uses the next step, then repeats the sequence. Start with a wide Mandelbrot view. Deep Dive uses its own precision engine.</p>
+  <canvas id="seqView" width="360" height="168" style="width:100%"></canvas>
+  ${list.map((n,i)=>'<div class="row">'+select('step'+i,steps,n-1,'Step '+(i+1))+'<button class="boxed" data-remove="'+i+'">−</button></div>').join('')}
+  <div class="row"><button class="boxed" id="addStep">Add step</button><button class="boxed" id="shuffleStep">Shuffle</button></div>
+  <button class="primary" id="tryChain">Use sequence</button>`);
+  const state=()=>({...s,...preset(10),name:'Sequence '+list.join(''),chain:Number(list.join('')),x:-.42,y:0,zoom:.93,angle:0,activity:.18,driver:0,finish:s.finish,palette:s.palette,quality:s.quality,fluid:s.fluid});
+  function preview(){
+    const pic=$('seqView');
+    previewRenderer??=new Renderer(document.createElement('canvas'));
+    const src=previewRenderer.gl.canvas;src.width=pic.width;src.height=pic.height;
+    previewRenderer.draw(state(),new Water(80,48),[.5,.5],[0,0,0],1);
+    pic.getContext('2d').drawImage(src,0,0)
+  }
+  list.forEach((n,i)=>$('step'+i).onchange=e=>{list[i]=1+e.target.selectedIndex;preview()});
+  $('body').querySelectorAll('[data-remove]').forEach(b=>{b.disabled=list.length<=1;b.onclick=()=>{list.splice(+b.dataset.remove,1);build()}});
+  $('addStep').disabled=list.length>=8;$('addStep').onclick=()=>{list.push(1);build()};
+  $('shuffleStep').onclick=()=>{list=list.map(()=>1+Math.floor(Math.random()*9));build()};
+  $('tryChain').onclick=()=>{modal.close();pilot=false;change(state())};preview()
+ }
+ build()
+}
+function lookPanel(){
+ const keys=['palette','finish','frequency','phase','saturation','brightness','contrast','glow','shade','noiseFx','stepsFx','hueFx','edgeFx','lightFx'];
+ let saved=[];try{saved=JSON.parse(localStorage.getItem('atlasLooks')||'[]')}catch{}
+ const apply=o=>{modal.close();change({...s,...o})};
+ popup('Looks',`<div class="row"><button class="boxed" id="storeLook">Save current</button><button class="boxed" id="defaultLook">Reset effects</button></div>
+ ${sliders(['shade','noiseFx','stepsFx','hueFx','edgeFx','lightFx'])}
+ <div id="looksList"></div>`);
+ wire($('body'));
+ const store=()=>{try{localStorage.setItem('atlasLooks',JSON.stringify(saved))}catch{toast('Storage unavailable')}};
+ $('storeLook').onclick=()=>{saved.unshift(Object.fromEntries(keys.map(k=>[k,s[k]])));store();lookPanel()};
+ $('defaultLook').onclick=()=>apply({shade:.48,noiseFx:.009,stepsFx:0,hueFx:0,edgeFx:0,lightFx:0});
+ saved.forEach((v,i)=>{
+  const b=document.createElement('button'),del=document.createElement('button');
+  b.className='boxed';b.textContent=palettes[v.palette][0]+' · '+finishes[v.finish];
+  b.style.borderBottom='4px solid #'+palettes[v.palette][4];b.onclick=()=>apply(v);
+  del.textContent='×';del.onclick=()=>{if(del.textContent==='×'){del.textContent='Delete?';return}saved.splice(i,1);store();lookPanel()};
+  $('looksList').append(b,del,document.createElement('br'))
+ })
+}
+// Reuse the live uniforms and orbit texture, drawing the full view through a small tile framebuffer.
+async function renderPrint(source,out){
+ const g=source.getContext('webgl2'),p=g.getParameter(g.CURRENT_PROGRAM);
+ const W=out.width,H=out.height,ctx=out.getContext('2d'),T=512;
+ const factor=Math.max(W/source.width,H/source.height),fw=Math.round(source.width*factor),fh=Math.round(source.height*factor);
+ const ox=Math.floor((fw-W)/2),oy=Math.floor((fh-H)/2);
+ const framebuffer=g.createFramebuffer(),buf=g.createRenderbuffer();
+ const max=g.getParameter(g.MAX_VIEWPORT_DIMS);
+ if(fw>max[0]||fh>max[1])throw Error('Try a smaller size or a wider frame.');
+ const chunk=new Uint8Array(T*T*4),dest=ctx.createImageData(T,T);
+ const sizeLoc=g.getUniformLocation(p,'size');
+ try{
+  g.bindFramebuffer(g.FRAMEBUFFER,framebuffer);g.bindRenderbuffer(g.RENDERBUFFER,buf);
+  g.renderbufferStorage(g.RENDERBUFFER,g.RGBA8,T,T);
+  g.framebufferRenderbuffer(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.RENDERBUFFER,buf);
+  if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('Insufficient graphics memory');
+  if(sizeLoc)g.uniform2f(sizeLoc,fw,fh);
+  for(let y=0;y<H;y+=T)for(let x=0;x<W;x+=T){
+   if(!modal.open||!$('saveShot'))return false;
+   g.viewport(-x-ox,T+y+oy-fh,fw,fh);
+   g.drawArrays(g.TRIANGLES,0,3);g.readPixels(0,0,T,T,g.RGBA,g.UNSIGNED_BYTE,chunk);
+   if(g.getError()!==g.NO_ERROR)throw Error('GPU unavailable. Try Original.');
+   for(let j=0;j<T;j++)dest.data.set(chunk.subarray(j*T*4,(j+1)*T*4),(T-1-j)*T*4);
+   ctx.putImageData(dest,x,y);
+   $('saveShot').textContent='Rendering '+Math.ceil((y+Math.min(T,H-y)*Math.min(1,(x+T)/W))/H*100)+'%';
+   await new Promise(resolve=>setTimeout(resolve,0))
+  }
+  return true
+ }finally{
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.bindRenderbuffer(g.RENDERBUFFER,null);g.deleteFramebuffer(framebuffer);g.deleteRenderbuffer(buf);
+  g.viewport(0,0,source.width,source.height);
+  if(sizeLoc)g.uniform2f(sizeLoc,source.width,source.height)
+ }
+}
 
 </script>
 </body>
