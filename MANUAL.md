@@ -1,8 +1,8 @@
-# Fractal Atlas · English field guide
+# Fractal Atlas · Field guide
 
 **Version 0.3** · [Downloads](README.md) · [Offline guide](Fractal-Guide.html)
 
-[First light](#first-light) · [Find your way](#find-your-way) · [Shape and the camera](#shape-and-the-camera) · [Color and materials](#color-and-materials) · [Touch and gestures](#touch-and-gestures) · [Life and playback](#life-and-playback) · [Fusion](#fusion) · [Music](#music) · [Save, mutate and share](#save,-mutate-and-share) · [Six studio recipes](#six-studio-recipes) · [Shortcuts and fixes](#shortcuts-and-fixes) · [Formula directory](#formula-directory) · [Palette library](#palette-library) · [Atlas index](#atlas-index)
+[First light](#first-light) · [Find your way](#find-your-way) · [Shape and the camera](#shape-and-the-camera) · [Color and materials](#color-and-materials) · [Touch and gestures](#touch-and-gestures) · [Life and playback](#life-and-playback) · [Fusion](#fusion) · [Music](#music) · [Save, mutate and share](#save-mutate-and-share) · [Six studio recipes](#six-studio-recipes) · [Shortcuts and fixes](#shortcuts-and-fixes) · [Formula directory](#formula-directory) · [Palette library](#palette-library) · [Atlas index](#atlas-index)
 
 ## First light
 
@@ -461,108 +461,25 @@ The first 12 palettes are the original set. The next 17 each have three addition
 
 ## Atlas index
 
-Use Atlas to search by the names below. The numbers follow the previous and next buttons, starting with Spiral Tide. The opening scene is Supernova. A suffix marks an alternate edition.
+Search Atlas for the name below any preview. Select a sheet to enlarge it.
 
-| No. | Scene | Formula | Finish | Palette |
-| --- | --- | --- | --- | --- |
-| 001 | Spiral Tide | Julia | Classic | Boreal Tide |
-| 002 | Glass Garden | Mandelbrot | Classic | Nebula |
-| 003 | Lotus | Newton | Classic | Liquid Gold |
-| 004 | Archipelago | Burning Ship | Classic | Pacific |
-| 005 | Constellation | Julia | Classic | Cherry Blossom |
-| 006 | Resonance | Phoenix | Classic | Bioluminescence |
-| 007 | Triad | Tricorn | Classic | Ultraviolet |
-| 008 | Lace | Celtic | Classic | Sunset |
-| 009 | Blue Orbit | Julia | Classic | Pacific |
-| 010 | Stained Glass | Newton | Classic | Emerald |
-| 011 | Sea Valley | Mandelbrot | Classic | Boreal Tide |
-| 012 | Double Helix | Julia | Classic | Liquid Gold |
-| 013 | Tidal Lock | Magnet I | Classic | Pacific |
-| 014 | Cathedral | Perpendicular | Classic | Liquid Gold |
-| 015 | Copper Reef | Buffalo | Classic | Sunset |
-| 016 | Silk | Sine Julia | Classic | Nebula |
-| 017 | Arachne | Spider | Classic | Bioluminescence |
-| 018 | Ribbon coast | Mandelbrot | Chrome | Cobalt |
-| 019 | Salt terraces | Mandelbrot | Paper contours | Glacier |
-| 020 | Saffron delta | Mandelbrot | Elevation | Kiln |
-| 021 | Silk road | Julia | Paper contours | Sorbet |
-| 022 | Burnished star | Tricorn | Gold leaf | Brocade |
-| 023 | Ink garden | Mandelbrot | Prism | Spectrum |
-| 024 | Magma drift | Julia | Embers | Lava |
-| 025 | Snow lines | Celtic | Etching | Pearl |
-| 026 | Jade arch | White Buffalo | Elevation | Lichen |
-| 027 | Pistil | Heart | Ribbons | Fir |
-| 028 | Raven | Celtic mirror | Silk stripes | Cobalt |
-| 029 | Clay banks | Perpendicular ship | Paper contours | Clay |
-| 030 | Petal ink | Quill | Stained enamel | Festival |
-| 031 | Cinder | Shark fin | Elevation | Copper |
-| 032 | Ice flower | Baroque | Opal | Glacier |
-| 033 | Echo | Alternator | Pearl | Iris |
-| 034 | Sundial | Duet | Gold leaf | Brocade |
-| 035 | Contour | Talisman | Paper contours | Sorbet |
-| 036 | Vine | Cubic braid | Woodcut | Lichen |
-| 037 | Fossil | Memory | Velvet | Kiln |
-| 038 | Vitreous | Inversion | Porcelain | Cobalt |
-| 039 | Gates | Lattice | Orbit rings | Reef |
-| 040 | Torch | Petals | Cross trap | Poppy |
-| 041 | Hibiscus | Mirror Julia | Ribbons | Orchid |
-| 042 | Rosarium | Glass coral | Porcelain | Cobalt |
-| 043 | Meridian | Halley | Basins | Brocade |
-| 044 | Chrysalis | Julia | Stained enamel | Festival |
-| 045 | Night wire | Julia | Electric | Reef |
-| 046 | Origami | Burning Ship | Paper contours | Copper |
-| 047 | Paper wings | Mandelbrot | Etching | Pearl |
-| 048 | Azulejo | Newton | Chrome | Cobalt |
-| 049 | Halo | Magnet I | Orbit rings | Spectrum |
-| 050 | Seahorses | Mandelbrot | Silk stripes | Reef |
-| 051 | Velour | Julia | Velvet | Orchid |
-| 052 | Winter sun | Tricorn | Elevation | Brocade |
-| 053 | Lacquer | Mandelbrot | Cross trap | Poppy |
-| 054 | Electric fern | Spider | Electric | Iris |
-| 055 | Iron rose | Halley | Gold leaf | Poppy |
-| 056 | Mosaic | Julia | Woodcut | Clay |
-| 057 | Chiffon | Sine Julia | Ribbons | Sorbet |
-| 058 | Supernova | Mandelbrot | Paper contours | Sorbet |
-| 059 | Aquifer | Mandelbrot | Elevation | Glacier |
-| 060 | Parchment | Perpendicular | Etching | Pearl |
-| 061 | Ribbon coast · Tide | Mandelbrot | Ribbons | Iris · Solar |
-| 062 | Salt terraces · Flame | Mandelbrot | Ribbons | Lava · Mist |
-| 063 | Saffron delta · Veil | Mandelbrot | Velvet | Fir · Nocturne |
-| 064 | Silk road · Aurora | Julia | Embers | Kiln · Solar |
-| 065 | Burnished star · Grove | Tricorn | Paper contours | Sorbet |
-| 066 | Ink garden · Prism | Mandelbrot | Velvet | Copper · Mist |
-| 067 | Magma drift · Relic | Julia | Chrome | Lava |
-| 068 | Snow lines · Bloom | Celtic | Chrome | Poppy · Solar |
-| 069 | Jade arch · Tide | White Buffalo | Elevation | Lichen |
-| 070 | Pistil · Flame | Heart | Chrome | Lichen · Mist |
-| 071 | Raven · Veil | Celtic mirror | Orbit rings | Brocade · Nocturne |
-| 072 | Clay banks · Aurora | Perpendicular ship | Ribbons | Pearl · Solar |
-| 073 | Petal ink · Grove | Quill | Prism | Spectrum |
-| 074 | Cinder · Prism | Shark fin | Ribbons | Copper |
-| 075 | Ice flower · Relic | Baroque | Stained enamel | Spectrum · Nocturne |
-| 076 | Echo · Bloom | Alternator | Opal | Reef |
-| 077 | Sundial · Tide | Duet | Basins | Glacier · Mist |
-| 078 | Contour · Flame | Talisman | Silk stripes | Iris |
-| 079 | Vine · Veil | Cubic braid | Electric | Lava · Nocturne |
-| 080 | Fossil · Aurora | Memory | Pearl | Sorbet |
-| 081 | Vitreous · Grove | Inversion | Basins | Kiln · Mist |
-| 082 | Gates · Prism | Lattice | Gold leaf | Clay · Mist |
-| 083 | Torch · Relic | Petals | Porcelain | Fir |
-| 084 | Hibiscus · Bloom | Mirror Julia | Paper contours | Reef · Solar |
-| 085 | Rosarium · Tide | Glass coral | Electric | Poppy · Mist |
-| 086 | Meridian · Flame | Halley | Woodcut | Sorbet · Nocturne |
-| 087 | Chrysalis · Veil | Julia | Elevation | Lichen · Nocturne |
-| 088 | Night wire · Aurora | Julia | Silk stripes | Brocade · Solar |
-| 089 | Origami · Grove | Burning Ship | Elevation | Copper |
-| 090 | Paper wings · Prism | Mandelbrot | Cross trap | Cobalt · Nocturne |
-| 091 | Azulejo · Relic | Newton | Chrome | Cobalt |
-| 092 | Halo · Bloom | Magnet I | Gold leaf | Spectrum · Solar |
-| 093 | Seahorses · Tide | Mandelbrot | Opal | Festival · Mist |
-| 094 | Velour · Flame | Julia | Ribbons | Orchid |
-| 095 | Winter sun · Veil | Tricorn | Gold leaf | Brocade |
-| 096 | Lacquer · Aurora | Mandelbrot | Gold leaf | Poppy |
-| 097 | Electric fern · Grove | Spider | Woodcut | Fir · Mist |
-| 098 | Iron rose · Prism | Halley | Ribbons | Kiln · Nocturne |
-| 099 | Mosaic · Relic | Julia | Elevation | Clay |
-| 100 | Chiffon · Bloom | Sine Julia | Chrome | Copper · Solar |
+### From Spiral Tide to Saffron delta
+
+[![From Spiral Tide to Saffron delta — twenty named scene previews](art/scenes-0.jpg)](art/scenes-0.jpg)
+
+### From Silk road to Torch
+
+[![From Silk road to Torch — twenty named scene previews](art/scenes-1.jpg)](art/scenes-1.jpg)
+
+### From Hibiscus to Parchment
+
+[![From Hibiscus to Parchment — twenty named scene previews](art/scenes-2.jpg)](art/scenes-2.jpg)
+
+### From Ribbon coast · Tide to Fossil · Aurora
+
+[![From Ribbon coast · Tide to Fossil · Aurora — twenty named scene previews](art/scenes-3.jpg)](art/scenes-3.jpg)
+
+### From Vitreous · Grove to Chiffon · Bloom
+
+[![From Vitreous · Grove to Chiffon · Bloom — twenty named scene previews](art/scenes-4.jpg)](art/scenes-4.jpg)
 
