@@ -2,7 +2,7 @@
 
 **Put on a song, dive into a spiral and let the colors drift.** Follow a fractal as it unfolds, fly through a crystal or shape the image with your mouse.
 
-[**Download Fractal Atlas**](https://github.com/RodAus/Fractal-Atlas/archive/refs/heads/main.zip) · [**Illustrated guide**](MANUAL.md) · [**Browse the gallery**](#scene-gallery)
+[**Open in browser**](https://rodaus.github.io/Fractal-Atlas/) · [**Play on itch.io**](https://rodaus.itch.io/fractal-atlas) · [**Download Fractal Atlas**](https://github.com/RodAus/Fractal-Atlas/archive/refs/heads/main.zip) · [**Illustrated guide**](MANUAL.md) · [**Browse the gallery**](#scene-gallery)
 
 ![Deep Dive with Power bulb, Liquid metal and Slow palette fade](art/dive.jpg)
 
